@@ -1,0 +1,208 @@
+{
+ "q1_pmi": [
+  "q1_pmi_1.png",
+  "q1_pmi_2.png",
+  "q1_pmi_3.png",
+  "q1_pmi_4.png"
+ ],
+ "q1_densidade": [
+  "q1_densidade_1.png",
+  "q1_densidade_2.png",
+  "q1_densidade_3.png"
+ ],
+ "q1_cg": [
+  "q1_cg_1.png",
+  "q1_cg_2.png"
+ ],
+ "q1_coriolis": [
+  "q1_coriolis_1.png",
+  "q1_coriolis_2.png"
+ ],
+ "q1_precisao": [
+  "q1_precisao_1.png",
+  "q1_precisao_2.png",
+  "q1_precisao_3.png",
+  "q1_precisao_4.png",
+  "q1_precisao_5.png"
+ ],
+ "q2_divisoes": [
+  "q2_divisoes_1.png",
+  "q2_divisoes_2.png",
+  "q2_divisoes_3.png",
+  "q2_divisoes_4.png"
+ ],
+ "q2_pp_simplif": [
+  "q2_pp_simplif_1.png",
+  "q2_pp_simplif_2.png",
+  "q2_pp_simplif_3.png",
+  "q2_pp_simplif_4.png"
+ ],
+ "q2_ps": [
+  "q2_ps_1.png",
+  "q2_ps_2.png",
+  "q2_ps_3.png"
+ ],
+ "q2_precessao": [
+  "q2_precessao_1.png",
+  "q2_precessao_2.png",
+  "q2_precessao_3.png",
+  "q2_precessao_4.png"
+ ],
+ "q2_coriolis_rac": [
+  "q2_coriolis_rac_1.png",
+  "q2_coriolis_rac_2.png",
+  "q2_coriolis_rac_3.png"
+ ],
+ "q2_ventobal": [
+  "q2_ventobal_1.png",
+  "q2_ventobal_2.png"
+ ],
+ "q2_cp": [
+  "q2_cp_1.png",
+  "q2_cp_2.png",
+  "q2_cp_3.png"
+ ],
+ "q2_perturbacoes": [
+  "q2_perturbacoes_1.png",
+  "q2_perturbacoes_2.png",
+  "q2_perturbacoes_3.png"
+ ],
+ "q2_reduzir": [
+  "q2_reduzir_1.png",
+  "q2_reduzir_2.png",
+  "q2_reduzir_3.png"
+ ],
+ "q2_linhas": [
+  "q2_linhas_1.png",
+  "q2_linhas_2.png",
+  "q2_linhas_3.png"
+ ],
+ "q2_alvolinhas": [
+  "q2_alvolinhas_1.png",
+  "q2_alvolinhas_2.png"
+ ],
+ "q2_pressao": [
+  "q2_pressao_1.png",
+  "q2_pressao_2.png",
+  "q2_pressao_3.png",
+  "q2_pressao_4.png",
+  "q2_pressao_5.png",
+  "q2_pressao_6.png"
+ ],
+ "q2_vi": [
+  "q2_vi_1.png",
+  "q2_vi_2.png",
+  "q2_vi_3.png"
+ ],
+ "q2_granadas": [
+  "q2_granadas_1.png",
+  "q2_granadas_2.png",
+  "q2_granadas_3.png"
+ ],
+ "q2_espoletas": [
+  "q2_espoletas_1.png",
+  "q2_espoletas_2.png"
+ ],
+ "q2_dano": [
+  "q2_dano_1.png",
+  "q2_dano_2.png",
+  "q2_dano_3.png"
+ ],
+ "q4_pp": [
+  "q4_pp_1.png",
+  "q4_pp_2.png",
+  "q4_pp_3.png",
+  "q4_pp_4.png",
+  "q4_pp_5.png",
+  "q4_pp_6.png",
+  "q4_pp_7.png"
+ ],
+ "q4_vtransv": [
+  "q4_vtransv_1.png",
+  "q4_vtransv_2.png",
+  "q4_vtransv_3.png",
+  "q4_vtransv_4.png"
+ ],
+ "q4_vlong": [
+  "q4_vlong_1.png",
+  "q4_vlong_2.png",
+  "q4_vlong_3.png",
+  "q4_vlong_4.png"
+ ],
+ "q4_vbal": [
+  "q4_vbal_1.png",
+  "q4_vbal_2.png",
+  "q4_vbal_3.png",
+  "q4_vbal_4.png",
+  "q4_vbal_5.png"
+ ],
+ "q4_prob": [
+  "q4_prob_1.png",
+  "q4_prob_2.png",
+  "q4_prob_3.png",
+  "q4_prob_4.png"
+ ],
+ "ref_bint": [
+  "ref_bint_1.png",
+  "ref_bint_2.png",
+  "ref_bint_3.png",
+  "ref_bint_4.png"
+ ],
+ "ref_desg": [
+  "ref_desg_1.png",
+  "ref_desg_2.png",
+  "ref_desg_3.png",
+  "ref_desg_4.png"
+ ],
+ "ref_vacuo": [
+  "ref_vacuo_1.png",
+  "ref_vacuo_2.png",
+  "ref_vacuo_3.png",
+  "ref_vacuo_4.png"
+ ],
+ "ref_rar": [
+  "ref_rar_1.png",
+  "ref_rar_2.png",
+  "ref_rar_3.png",
+  "ref_rar_4.png"
+ ],
+ "ref_giro": [
+  "ref_giro_1.png",
+  "ref_giro_2.png",
+  "ref_giro_3.png"
+ ],
+ "ref_magnus": [
+  "ref_magnus_1.png",
+  "ref_magnus_2.png"
+ ],
+ "ref_tabua": [
+  "ref_tabua_1.png",
+  "ref_tabua_2.png",
+  "ref_tabua_3.png"
+ ],
+ "ref_expl": [
+  "ref_expl_1.png",
+  "ref_expl_2.png",
+  "ref_expl_3.png"
+ ],
+ "ref_cargas": [
+  "ref_cargas_1.png",
+  "ref_cargas_2.png",
+  "ref_cargas_3.png"
+ ],
+ "ref_ptiro": [
+  "ref_ptiro_1.png",
+  "ref_ptiro_2.png",
+  "ref_ptiro_3.png"
+ ],
+ "ref_penet": [
+  "ref_penet_1.png",
+  "ref_penet_2.png",
+  "ref_penet_3.png"
+ ],
+ "ref_normas": [
+  "ref_normas_1.png",
+  "ref_normas_2.png",
+  "ref_normas_3.png"
+ ]
+}
