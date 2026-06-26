@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Estudo FBS — Prova 26/Jun</title>
+<style>
+  :root{--bg:#0f1419;--panel:#172029;--panel2:#1d2731;--ink:#e8edf2;--muted:#9fb0c0;
+    --gold:#e0a82e;--navy:#2e6fb7;--green:#2f9e6b;--red:#d8504d;--purple:#9b6dd4;--line:#2a3743;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0f1419 240px);color:var(--ink);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:16px}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px 18px 90px}
+  header.hero{background:linear-gradient(135deg,#13202e,#1b2c3d);border:1px solid var(--line);
+    border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  header.hero h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:.3px}
+  header.hero .sub{color:var(--gold);font-weight:600}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:#0e1820;border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:.82rem}
+  .badge b{color:var(--ink)}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0 6px}
+  .toc a{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--navy);
+    padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;transition:.15s}
+  .toc a:hover{background:var(--panel2);transform:translateY(-2px)}
+  .toc a small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;margin-top:2px}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}
+  details.q>summary{cursor:pointer;padding:18px 22px;font-size:1.25rem;font-weight:700;list-style:none;
+    background:linear-gradient(90deg,#16222e,#172029);display:flex;align-items:center;gap:12px}
+  details.q>summary::-webkit-details-marker{display:none}
+  details.q>summary::before{content:"▸";color:var(--gold);font-size:1.1rem;transition:.2s}
+  details.q[open]>summary::before{transform:rotate(90deg)}
+  details.q>summary .pts{margin-left:auto;font-size:.8rem;background:#0e1820;border:1px solid var(--line);
+    color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:600}
+  .qbody{padding:6px 22px 18px}
+  details.sub{background:var(--panel2);border:1px solid var(--line);border-radius:11px;margin:12px 0}
+  details.sub>summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:1.02rem;list-style:none;display:flex;align-items:center;gap:10px}
+  details.sub>summary::-webkit-details-marker{display:none}
+  details.sub>summary::before{content:"●";color:var(--navy);font-size:.7rem}
+  details.sub[open]>summary::before{color:var(--gold)}
+  details.sub>summary .tag{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:500}
+  .subbody{padding:4px 18px 16px}
+  .box{border-radius:10px;padding:13px 16px;margin:12px 0;border:1px solid var(--line)}
+  .box h4{margin:0 0 7px;font-size:.95rem;letter-spacing:.4px;text-transform:uppercase}
+  .cai{background:rgba(224,168,46,.08);border-left:4px solid var(--gold)} .cai h4{color:var(--gold)}
+  .prof{background:rgba(46,111,183,.10);border-left:4px solid var(--navy)} .prof h4{color:#7fb2ec}
+  .apro{background:rgba(47,158,107,.09);border-left:4px solid var(--green)} .apro h4{color:#5fcf9a}
+  .alert{background:rgba(216,80,77,.12);border-left:4px solid var(--red);color:#ffd9d8} .alert h4{color:#ff9f9d}
+  .note{background:rgba(155,109,212,.10);border-left:4px solid var(--purple)} .note h4{color:#c3a3ec}
+  ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:5px 0}
+  ol.tight{margin:6px 0;padding-left:22px} ol.tight li{margin:5px 0}
+  .k{color:var(--gold);font-weight:600} .term{color:#7fb2ec;font-weight:600}
+  mark{background:rgba(224,168,46,.28);color:#fff;padding:0 4px;border-radius:4px}
+  .formula{background:#0a1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;
+    font-family:"Cambria Math","Georgia",serif;font-size:1.05rem;overflow-x:auto}
+  .formula .lbl{display:block;color:var(--muted);font-size:.78rem;font-family:Segoe UI,sans-serif;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+  code{background:#0a1118;border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.92em;color:#ffd98a}
+  .step{border-left:3px solid var(--navy);padding:8px 0 8px 15px;margin:10px 0;background:rgba(46,111,183,.05)}
+  .step b{color:#7fb2ec}
+  .ans{display:inline-block;background:rgba(47,158,107,.16);border:1px solid var(--green);color:#bff0d8;padding:3px 10px;border-radius:7px;font-weight:700;margin:3px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+  th{background:#0e1820;color:var(--gold)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  td.lft,th.lft{text-align:left}
+  .gallery{margin:14px 0;background:#0a1118;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px}
+  .gallery img{max-width:100%;border:1px solid #2a3743;border-radius:6px;margin:7px 0;display:block;box-shadow:0 2px 10px rgba(0,0,0,.35);background:#fff;cursor:zoom-in}
+  .gallery img:hover{border-color:var(--gold)}
+  .slidecap{font-size:.84rem;color:var(--gold);font-style:italic;padding:7px 2px 0}
+  hr.sep{border:none;border-top:1px solid var(--line);margin:18px 0}
+  .pill{display:inline-block;font-size:.72rem;background:#0e1820;border:1px solid var(--line);color:var(--muted);padding:2px 8px;border-radius:999px;margin:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  details.q>summary.babuysum{background:linear-gradient(90deg,#241a33,#1d2731)}
+  details.q>summary.simsum{background:linear-gradient(90deg,#10261c,#172029)}
+  .simq{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:11px;padding:14px 16px;margin:14px 0}
+  .simq .qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+  .simq .qn{background:#0e1820;border:1px solid var(--line);color:var(--gold);font-weight:700;padding:3px 9px;border-radius:8px;font-size:.82rem;white-space:nowrap}
+  .simq .qpts{margin-left:auto;font-size:.74rem;color:var(--muted)}
+  .opt{margin:4px 0 4px 6px}
+  details.gab{margin-top:10px;background:rgba(47,158,107,.08);border:1px solid var(--green);border-radius:8px}
+  details.gab>summary{cursor:pointer;padding:8px 12px;font-weight:600;color:#5fcf9a;list-style:none}
+  details.gab>summary::-webkit-details-marker{display:none}
+  details.gab>summary::before{content:"\2705  "}
+  details.gab .gabin{padding:2px 14px 12px}
+  .qband{background:linear-gradient(90deg,rgba(155,109,212,.16),transparent);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;margin:18px 0 6px;font-weight:700;color:#c3a3ec;font-size:1.05rem}
+  footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+  .top{position:fixed;right:18px;bottom:18px;background:var(--gold);color:#1a1306;border:none;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);text-decoration:none;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<header class="hero">
+  <h1>🎯 Guia de Estudo — Fundamentos de Balística e Sistemas de Armas (FBS)</h1>
+  <div class="sub">Preparação para a Prova Parcial — 26 de Junho · versão aprofundada</div>
+  <p style="color:var(--muted);margin:10px 0 0">Guia montado <b>estritamente</b> a partir dos 16 conjuntos de slides do CMG (RM1) Luiz Edmundo (Aulas 1.1 a 6.5 · apostila EN‑115), com <b>130 slides reais do professor embutidos</b>. Segue a estrutura exata da prova: 4 questões na ordem oficial, mais uma seção de aprofundamento extra.</p>
+  <div class="badges">
+    <span class="badge"><b>Q1</b> · 5 múltipla escolha · 0,5 pt</span>
+    <span class="badge"><b>Q2</b> · 15 perguntas diretas · 3,5 pts</span>
+    <span class="badge"><b>Q3</b> · Completar · 1,5 pt</span>
+    <span class="badge"><b>Q4</b> · 5 problemas · 4,5 pts</span>
+    <span class="badge">Total · <b>10,0</b></span>
+  </div>
+</header>
+
+<div class="alert box">
+  <h4>⚠️ Como usar este guia</h4>
+  <ul class="tight">
+    <li>Cada questão é um <b>acordeão</b> — clique no título para expandir/recolher.</li>
+    <li>Cada tópico traz <span class="k">Como pode cair</span> → <span class="term">Resumo do Professor</span> → <span style="color:#5fcf9a">Aprofundamento</span>.</li>
+    <li>Os <b style="color:#5fcf9a">slides reais já estão embutidos</b> (renderizados dos PDFs). Eu auditei todas as imagens e usei sempre o <b>quadro completo</b> de cada animação — nenhum slide inicial/vazio. Clique em qualquer slide para abri‑lo ampliado.</li>
+    <li>Mantenha o <code>Guia_Estudo_FBS.html</code> e a pasta <code>prints/</code> no mesmo diretório.</li>
+    <li>Caixas roxas = <b>atenção/correção</b>.</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <a href="#q1">Questão 1 — Múltipla Escolha<small>PMI · Alcance · Prob. Secundário · Coriolis · Precisão</small></a>
+  <a href="#q2">Questão 2 — Perguntas Diretas<small>15 definições essenciais</small></a>
+  <a href="#q3">Questão 3 — Completar<small>Conceitos‑chave / lacunas</small></a>
+  <a href="#q4">Questão 4 — Problemas<small>4.1 a 4.5 resolvidos</small></a>
+  <a href="#extra">Aprofundamento Extra<small>Teoria complementar dos slides</small></a>
+  <a href="#babuy" style="border-left-color:#9b6dd4">🐙 Roteiro do Babuy<small>Ponto a ponto (provas antigas)</small></a>
+  <a href="#simulado" style="border-left-color:#2f9e6b">📝 SIMULADO (valendo nota)<small>Questões reais + gabarito</small></a>
+</nav>
+
+<!-- ============================ ROTEIRO DO BABUY ============================ -->
+<details class="q" id="babuy">
+  <summary class="babuysum">🐙 ROTEIRO DO BABUY — ponto a ponto com a prova <span class="pts">provas antigas</span></summary>
+  <div class="qbody">
+    <div class="box note"><h4>O que é isto</h4>Resumo feito pelo <b>Babuy</b> batendo <b>ponto a ponto</b> com a estrutura da prova, a partir de <b>provas antigas</b> (pasta <i>"SOPA — É ISSO MESMO, O QUE VAI CAIR"</i>). O professor <b>reaproveita as mesmas questões</b>. As questões reais com gabarito estão no <a href="#simulado" style="color:#5fcf9a;font-weight:700">📝 SIMULADO</a> abaixo.</div>
+
+    <details class="sub" open>
+      <summary>1) Múltipla Escolha (objetivas)</summary>
+      <div class="subbody"><ul class="tight">
+        <li><b>PMI</b> — palavras‑chave: <span class="k">dispersão do tiro</span>, <span class="k">condições aparentemente idênticas</span> e <span class="k">evento aleatório</span>.</li>
+        <li><b>Condições de alcance (umidade)</b> — “A elevação da umidade do ar <b>aumenta</b> o alcance.” Justificativa: maior vapor d'água <b>diminui a densidade</b> (peso molecular da água &lt; peso molecular médio do ar).</li>
+        <li><b>Problema Secundário (rotação em torno do CG)</b> — <b>assertiva INCORRETA clássica:</b> dizer que a resistência do ar atua no <b>CG</b> + efeito giroscópico → precessão. <i>Errado: a resistência do ar atua no <b>CP</b> (centro de pressão), não no CG.</i> A precessão provoca variação da obliquidade e oscilação do eixo em torno da tangente; a nutação (festões) é passageira.</li>
+        <li><b>Coriolis</b> — ocorre pela rotação da Terra (latitudes ≠ → velocidades tangenciais ≠); só em médio/longo alcance; HN → <b>direita</b>, HS → <b>esquerda</b>.</li>
+        <li><b>Precisão/Consistência/Acurácia</b> — <b>Consistência</b>: tiros agrupados (pequena dispersão); <b>Acurácia/Eficácia</b>: excelente consistência + PMI sobre o alvo.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>2) Perguntas Diretas</summary>
+      <div class="subbody"><ul class="tight">
+        <li><b>Tipos de balística</b> — Interna (VI + pressões), Externa (fenômenos fora da arma/trajetória/base das tábuas), de Efeitos/Terminal (tábuas, probabilidades, dispersão, efeito no alvo), dos Foguetes.</li>
+        <li><b>Condições/simplificações do P.P.</b> — partícula no CG; ar em repouso e densidade constante; Terra plana e imóvel; gravidade constante; trajetória plana e assimétrica no plano de projeção.</li>
+        <li><b>Problema Secundário</b> — engloba os demais fatores (Atmosfera: vento/densidade; Terra: curvatura/rotação/gravidade; Projétil: perturbações, rotação própria, nutação, precessão).</li>
+        <li><b>Precessão e nutação</b> — Precessão: giro do eixo em torno da tangente (resistência do ar + inércia giroscópica) → atinge o alvo de ogiva. Nutação: festões (perturbações iniciais), passageira.</li>
+        <li><b>Coriolis por latitude</b> — HN → direita; HS → esquerda; no Equador atirando p/ N ou S → ponto de menor velocidade tangencial.</li>
+        <li><b>Vento balístico</b> (fictício/constante, média ponderada por camadas) e <b>densidade balística</b> (densidade fictícia/constante).</li>
+        <li><b>Centro de Pressão</b> — para estabilidade dinâmica, o <b>CP deve estar à vante do CG</b>.</li>
+        <li><b>Perturbações iniciais</b> — anel de centragem, anel de forçamento, reinflamação dos gases, recuo, chicotada e vento transversal. <i>Inconveniente:</i> caráter variável → sem correção padronizada.</li>
+        <li><b>Reduzir perturbações</b> — pólvoras mais vivas (↓ pressão na boca) e freio de boca (↓ recuo).</li>
+        <li><b>Linhas/ângulos</b> — LdS (origem→alvo), LdT (eixo do tubo), LdP (vetor V₀); ângulo de salto (j), sítio (ε), elevação (Eg).</li>
+        <li><b>Pressão de forçamento</b> — pressão que rompe o anel de forçamento e inicia o movimento do projétil.</li>
+        <li><b>Fatores da VI</b> — temperatura da pólvora, temperatura do tubo, peso do projétil, comprimento do tubo, desgaste.</li>
+        <li><b>Granadas especiais</b> — incendiárias, fumígenas, químicas, biológicas, chaffs, radioativas.</li>
+        <li><b>Espoletas</b> — Percussão (impacto) e Proximidade (VT).</li>
+        <li><b>Classificação do dano</b> — 0–20% Inquietação (ou Intimidação); 20–50% Neutralização; &gt;50% Destruição.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>3) Completar / Lacunas — termos‑chave</summary>
+      <div class="subbody"><ul class="tight">
+        <li><b>Acurácia</b> — excelente consistência com PMI sobre o alvo.</li>
+        <li><b>Proximidade / Percussão</b> — tipos de funcionamento de espoletas.</li>
+        <li><b>Destruição</b> — danos ao alvo acima de 50%.</li>
+        <li><b>Incompleta</b> — projétil penetra na estrutura sem detonar/explodir.</li>
+        <li><b>SAP</b> (Semi‑Armor Piercing) — granada semiperfurante.</li>
+      </ul>
+      <div class="box note" style="margin-top:8px"><h4>Babuy avisou: a Q3 tem 2 formatos possíveis</h4>“Será essa? Ou essa?” → pode ser <b>palavras cruzadas (ATIVIDADE)</b> ou <b>preencha a lacuna (evolução dos sistemas)</b>. As duas estão resolvidas no Simulado.</div></div>
+    </details>
+
+    <details class="sub">
+      <summary>4) Problemas — dicas do Babuy</summary>
+      <div class="subbody"><ul class="tight">
+        <li><b>4.1 Problema Principal</b> — se aparecer a constante <b>k₁</b>, use <b>10 casas decimais</b> em todos os intermediários (evita erro de arredondamento).</li>
+        <li><b>4.2 Problema Secundário</b> — desvios lineares/angulares dos fatores não considerados no P.P.</li>
+        <li><b>4.3 Vento Longitudinal</b> — vento de proa/popa atuando no alcance (vetor no plano de projeção).</li>
+        <li><b>4.4 Vento Balístico (camadas)</b> — média ponderada: multiplique o vento de cada camada pelo seu peso e some.</li>
+        <li><b>4.5 Probabilidade</b> — o melhor resultado é o que <b>mais se aproxima de π/2 (≈1,57 / 90°)</b>.</li>
+      </ul></div>
+    </details>
+  </div>
+</details>
+
+<!-- ============================ QUESTÃO 1 ============================ -->
+<details class="q" id="q1" open>
+  <summary>QUESTÃO 1 — 5 Múltipla Escolha <span class="pts">0,5 pt</span></summary>
+  <div class="qbody">
+
+  <details class="sub">
+    <summary>1.1 · Definição de PMI (Ponto Médio de Impacto) <span class="tag">Aula 4.1</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>
+        Pedem a definição correta de PMI ou o que ele representa. <b>Pegadinhas:</b> confundir PMI com "ponto visado"/"alvo" (são distintos!); dizer que os pontos se dispersam "uniformemente" (errado — agrupam‑se mais densamente no centro); chamar o PMI de ponto de um único tiro (é o <b>valor médio</b> de uma série).</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        Quando um canhão dispara uma série considerável de tiros em <b>condições aparentemente idênticas</b>, os pontos de impacto, em vez de se superporem, distribuem‑se numa área <b>ligeiramente elíptica, de maior eixo na direção do tiro</b> — a <span class="term">zona de dispersão</span>. Essa é uma <span class="term">distribuição bidimensional</span> das variáveis aleatórias <span class="k">X (alcance)</span> e <span class="k">Z (derivação/afastamento)</span>.
+        <div class="formula"><span class="lbl">Definição exata</span>“A posição representada pelo <b>valor médio</b> dessas variáveis é o <mark>centro absoluto de tiro</mark> ou <mark>Ponto Médio de Impacto (PMI)</mark>.”</div>
+        Notação: PMI = <b>M</b>; alcance correspondente = <span class="k">alcance absoluto X<sub>A</sub></span>; afastamento = <span class="k">Z<sub>A</sub></span>. Para um ponto de queda Q: <b>E<sub>x</sub> = X<sub>Q</sub> − X<sub>A</sub></b> e <b>E<sub>z</sub> = Z<sub>Q</sub> − Z<sub>A</sub></b>.</div>
+      <div class="box apro"><h4>Aprofundamento</h4>
+        <b>"Condições aparentemente idênticas"</b> referem‑se a material e ambiente: mesma arma, sempre disposta da mesma maneira, mesma carga e projéteis idênticos, mesmas condições atmosféricas. Mesmo assim é impossível garantir identidade perfeita → obtém‑se um <b>feixe de trajetórias</b>, e o acerto passa a ser um <b>evento aleatório</b> (depende do acaso). Propriedades dos erros (curva de Gauss): (1) erros pequenos são mais frequentes que os grandes; (2) erros muito grandes em geral não ocorrem; (3) erros positivos e negativos de mesmo módulo aparecem com frequência aproximadamente igual. <b>Deseja‑se que o PMI esteja sobre o alvo</b> — é a base da definição de precisão.</div>
+      <div class="gallery">
+        <img src="prints/q1_pmi_1.png" alt="Aula 4.1 — Dispersão do tiro, distribuição bidimensional, PMI e curva de Gauss" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_pmi_2.png" alt="Aula 4.1 — Dispersão do tiro, distribuição bidimensional, PMI e curva de Gauss" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_pmi_3.png" alt="Aula 4.1 — Dispersão do tiro, distribuição bidimensional, PMI e curva de Gauss" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_pmi_4.png" alt="Aula 4.1 — Dispersão do tiro, distribuição bidimensional, PMI e curva de Gauss" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.1 — Dispersão do tiro, distribuição bidimensional, PMI e curva de Gauss</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>1.2 · Condições de alcance (densidade do ar, VI, peso, vento) <span class="tag">Aulas 3.4 / 3.7</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>
+        “Qual condição AUMENTA o alcance?” ou “maior densidade × menor densidade”. A pegadinha clássica: a <b>densidade é INVERSAMENTE proporcional</b> ao alcance (maior densidade → menor alcance). Cuidado também: o <b>peso</b> também é inverso.</div>
+      <div class="box prof"><h4>Resumo do Professor — sentido de variação do alcance (x)</h4>
+        <table>
+          <tr><th class="lft">Fator</th><th>Relação</th><th>Efeito no alcance</th></tr>
+          <tr><td class="lft">Velocidade Inicial (V₀) — Col. 10</td><td>Direta</td><td>V₀ ↑ → x ↑ · V₀ ↓ → x ↓</td></tr>
+          <tr><td class="lft">Peso do projétil (P) — Col. 11</td><td>Inversa</td><td>P ↑ → x ↓ · P ↓ → x ↑</td></tr>
+          <tr><td class="lft"><mark>Densidade do ar (ρ) — Col. 12</mark></td><td><mark>Inversa</mark></td><td><b>ρ ↑ → x ↓ · ρ ↓ → x ↑</b></td></tr>
+          <tr><td class="lft">Vento longitudinal — Col. 13</td><td>—</td><td>favorável → x ↑ · contrário → x ↓</td></tr>
+        </table>
+        <span class="src">Valores tabulados na Tábua de Tiro: Col.10 p/ ΔV₀=10 m/s; Col.11 p/ ΔP=−1 kg; Col.12 p/ Δρ=−10%; Col.13 p/ vento=10 nós.</span></div>
+      <div class="box apro"><h4>Aprofundamento — por quê?</h4>
+        A resistência do ar é <b>F<sub>D</sub> = ½·ρ·V²·S·C<sub>D</sub></b>. Logo <b>maior densidade → maior arrasto → menor alcance</b>. Em <b>altitude elevada</b> o ar é menos denso → maior alcance. A densidade do ar é função de <b>pressão, temperatura e umidade</b>: mais vapor d'água <b>diminui</b> a densidade (peso molecular da água 18,016 &lt; peso molecular médio do ar 28,97 kg/mol). Lei dos gases perfeitos: <b>ρ = P/(R·T)</b>, com R(ar seco)=287 J/(K·kg). A velocidade do som V<sub>s</sub> varia com a temperatura (e esta com a altitude), influindo na Ra. A bordo não se mede ρ diretamente → usa‑se a <b>atmosfera‑padrão ISA</b> e chega‑se à <b>densidade balística</b>.</div>
+      <div class="gallery">
+        <img src="prints/q1_densidade_1.png" alt="Aula 3.4 — Efeito da densidade, atmosfera-padrão (ISA) e densidade balística" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_densidade_2.png" alt="Aula 3.4 — Efeito da densidade, atmosfera-padrão (ISA) e densidade balística" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_densidade_3.png" alt="Aula 3.4 — Efeito da densidade, atmosfera-padrão (ISA) e densidade balística" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Efeito da densidade, atmosfera-padrão (ISA) e densidade balística</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>1.3 · Problema Secundário — rotação em torno do CG (achar a correta/incorreta) <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>
+        Item “assinale a afirmação <b>correta/incorreta</b>” sobre os movimentos em torno do CG. Procure o detalhe trocado: precessão↔nutação, CP <b>avante</b>↔a ré do CG, destrógiro→<b>direita</b>, Magnus <b>aumenta</b>↔diminui o alcance, nutação <b>passageira</b>↔permanente.</div>
+      <div class="box prof"><h4>Resumo do Professor — fatos que viram alternativa</h4>
+        <ul class="tight">
+          <li>Aqui o projétil <b>NÃO é mais uma partícula</b> — considera‑se a forma e os movimentos em torno do CG.</li>
+          <li><span class="term">CP (centro de pressões)</span> fica <b>AVANTE</b> do CG — por construção do projétil.</li>
+          <li>A <span class="k">precessão</span> faz o eixo <b>oscilar em torno da tangente</b> → o projétil <b>atinge o alvo de ogiva</b>.</li>
+          <li>Raiamento <b>destrógiro (dextrógiro)</b> → eixo desvia para a <b>direita</b> → <span class="k">derivação para a direita (+)</span>; sinistrógiro → esquerda (−).</li>
+          <li>A <span class="k">nutação</span> tem efeito <b>passageiro</b> (festões), tende a se anular no voo.</li>
+          <li><b>Efeito Magnus</b>: pequeno <b>AUMENTO</b> no alcance; contribui para a estabilidade quando o CP fica <b>a ré</b> do CG.</li>
+          <li>A rotação própria (ω, milhares de RPM dada pelo <b>raiamento</b>) gera a <b>inércia giroscópica</b> que estabiliza o voo.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>
+        Propriedades do giroscópio de interesse: <b>rigidez no espaço, precessão e nutação</b>. No vácuo o eixo do projétil tenderia a permanecer paralelo ao tubo; é a <b>resistência do ar</b> que provoca a precessão. A precessão tem dois efeitos: (1) variação da obliquidade (τ); (2) oscilação do eixo em torno da tangente. Como a portância R<sub>t</sub> passa <b>mais tempo à direita</b> do plano vertical, há derivação resultante para a direita.</div>
+      <div class="gallery">
+        <img src="prints/q1_cg_1.png" alt="Aula 3.6 — Oscilação do eixo em torno da tangente (azul: nutação · vermelho: precessão)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_cg_2.png" alt="Aula 3.6 — Oscilação do eixo em torno da tangente (azul: nutação · vermelho: precessão)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Oscilação do eixo em torno da tangente (azul: nutação · vermelho: precessão)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>1.4 · Efeito Coriolis <span class="tag">Aula 3.5</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>“No hemisfério norte o tiro cai à ___” ou “quando se corrige Coriolis?”. Decore: <b>Norte → direita · Sul → esquerda</b>. Pegadinha: dizer que ocorre em qualquer tiro (só médio/longo alcance e fora do eixo L–O).</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        Causa: pela rotação da Terra, pontos de latitudes diferentes têm <b>velocidades tangenciais diferentes</b>. A velocidade real da granada é V<sub>i</sub> + V<sub>t</sub> (tangencial). Atirando para Norte ou Sul, o projétil cai sobre ponto de velocidade tangencial menor:
+        <div class="formula"><span class="lbl">Regra de ouro</span>
+        🧭 <b>Hemisfério NORTE</b> → o tiro cai <mark>à DIREITA</mark> do ponto visado.<br>
+        🧭 <b>Hemisfério SUL</b> → o tiro cai <mark>à ESQUERDA</mark> do ponto visado.</div>
+        <b>Quando corrigir?</b> Só em tiros de <b>médio ou longo alcance</b>, quando o Plano de Tiro <b>não coincide</b> com a direção <b>Leste–Oeste</b>. É uma <b>pseudoforça (força inercial)</b>.</div>
+      <div class="box apro"><h4>Aprofundamento — números do slide</h4>
+        Velocidade angular da Terra <b>Ω = 0,00007292 rad/s</b>. Distância Equador↔polo = 10.000 km; circunferência = 40.000 km (21.600 MN). V<sub>t</sub> no Equador = 2πR/24 ≈ <b>1.666,7 km/h ≈ 900 nós</b>; em outra latitude, V<sub>t</sub> = (2πR/24)·cos(latitude). A aceleração de Coriolis depende de Ω, da latitude (+N/−S), do azimute da LdT e das componentes V<sub>x</sub>,V<sub>y</sub>,V<sub>z</sub>.</div>
+      <div class="gallery">
+        <img src="prints/q1_coriolis_1.png" alt="Aula 3.5 — Velocidade tangencial e Coriolis (Norte→direita · Sul→esquerda)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_coriolis_2.png" alt="Aula 3.5 — Velocidade tangencial e Coriolis (Norte→direita · Sul→esquerda)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.5 — Velocidade tangencial e Coriolis (Norte→direita · Sul→esquerda)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>1.5 · Questão VISUAL — Precisão × Consistência × Acurácia <span class="tag">Aula 4.2</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>O professor dá uma <b>figura</b> (alvos com furos) e você identifica o conceito. Os três têm definições específicas ligadas ao PMI — não confunda.</div>
+      <div class="box prof"><h4>Resumo do Professor — as 3 definições</h4>
+        <table>
+          <tr><th class="lft">Conceito</th><th class="lft">Definição</th></tr>
+          <tr><td class="lft"><span class="k">PRECISÃO</span></td><td class="lft">Distância entre o <b>PMI e o alvo</b>. Quanto mais próximo o PMI do alvo, mais precisa a salva.</td></tr>
+          <tr><td class="lft"><span class="k">CONSISTÊNCIA</span></td><td class="lft">Variação dos pontos de queda <b>em relação ao PMI</b>. Menores erros/desvios → maior consistência.</td></tr>
+          <tr><td class="lft"><span class="k">ACURÁCIA<br>(EFICÁCIA)</span></td><td class="lft">Excelente consistência <b>+</b> PMI sobre o alvo → <b>PRECISO + CONSISTENTE = ALTA EFICÁCIA</b>.</td></tr>
+        </table>
+        Legenda das figuras (decore):
+        <ul class="tight">
+          <li><b>Consistente, mas não preciso</b>: furos agrupados, porém longe do alvo → provável problema de <b>alinhamento do sistema</b>.</li>
+          <li><b>Preciso, mas inconsistente</b>: PMI sobre o alvo, mas furos espalhados.</li>
+          <li><b>Preciso + consistente</b>: alta eficácia.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>
+        Um canhão naval tem normalmente <b>maior precisão em deflexão do que em alcance</b>. Em exercícios da MB (Apoio de Fogo Naval) penalizam‑se erros acima de <b>50 m em distância</b> e acima de <b>25 m em deflexão</b>. A <b>eficácia soma‑se à Probabilidade de Acerto</b>. Em alguns exercícios considera‑se acerto um impacto até 50 m do alvo (escala de observação "AM"), pois um alvo real (fragata/contratorpedeiro) tem em média ~130 m de comprimento.</div>
+      <div class="gallery">
+        <img src="prints/q1_precisao_1.png" alt="Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_precisao_2.png" alt="Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_precisao_3.png" alt="Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_precisao_4.png" alt="Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_precisao_5.png" alt="Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.2 — Precisão, Consistência e Acurácia (figuras de identificação)</div>
+      </div>
+    </div>
+  </details>
+
+  </div>
+</details>
+
+<!-- ============================ QUESTÃO 2 ============================ -->
+<details class="q" id="q2">
+  <summary>QUESTÃO 2 — 15 Perguntas com Respostas Diretas <span class="pts">3,5 pts</span></summary>
+  <div class="qbody">
+  <p style="color:var(--muted)">São <b>definições exatas</b> — responda com as palavras‑chave do professor.</p>
+
+  <details class="sub">
+    <summary>2.1 · Balística Interna, Externa e Terminal (DISTINGUIR) <span class="tag">Aula 1.1</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>O professor dá uma definição e você diz <b>qual divisão é</b>. Externa = "fora da arma / trajetória"; Terminal = "efeitos no alvo / probabilidades / dispersão".</div>
+      <div class="box prof"><h4>Resumo do Professor (definições exatas)</h4>
+        <ul class="tight">
+          <li><span class="k">Balística Interna</span> — estuda os recursos para obter a <b>velocidade desejada na boca (VI)</b> e conhecer as <b>pressões no interior do tubo‑alma</b>, estabelecendo dimensões e material com a resistência necessária.</li>
+          <li><span class="k">Balística Externa</span> — estuda os fenômenos <b>fora da arma</b> (leis do movimento do projétil); permite <b>traçar a trajetória</b>; base das regras gerais de tiro e das Tábuas de Tiro.</li>
+          <li><span class="k">Balística Terminal (de Efeitos)</span> — estuda as <b>tábuas de tiro, as probabilidades de acerto, a dispersão dos tiros e o comportamento da munição contra o alvo</b>.</li>
+          <li><span class="pill">extra</span> <b>Balística dos Foguetes</b> — estuda os projéteis‑foguetes separadamente, por diferenças de parâmetros.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>Sequência lógica: Interna (VI) → Externa (trajetória) → info básicas p/ o <b>Problema de Tiro</b> → Terminal (tábua + probabilidades + efeito no alvo). A Balística Interna tem <b>dois propósitos</b>: para projéteis de artilharia (velocidade na boca + pressões na arma) e para foguetes (empuxo projetado + pressões nos motores).</div>
+      <div class="gallery">
+        <img src="prints/q2_divisoes_1.png" alt="Aula 1.1 — Divisões da Balística: Interna, Externa, de Efeitos e dos Foguetes" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_divisoes_2.png" alt="Aula 1.1 — Divisões da Balística: Interna, Externa, de Efeitos e dos Foguetes" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_divisoes_3.png" alt="Aula 1.1 — Divisões da Balística: Interna, Externa, de Efeitos e dos Foguetes" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_divisoes_4.png" alt="Aula 1.1 — Divisões da Balística: Interna, Externa, de Efeitos e dos Foguetes" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 1.1 — Divisões da Balística: Interna, Externa, de Efeitos e dos Foguetes</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.2 · Problema Principal — condições / simplificações <span class="tag">Aula 3.3</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>“Quais as condições/simplificações do Problema Principal?” / “o que ele engloba?”. Liste as 5 simplificações + os 2 fatores que ele engloba.</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        O <span class="k">Problema Principal</span> engloba <b>a ação da aceleração da gravidade + a resistência do ar</b>. Simplificações:
+        <ul class="tight">
+          <li><b>Projétil</b> → é uma <b>"partícula"</b> (ponto material, massa toda no CG);</li>
+          <li><b>Meio</b> → ar <b>em repouso</b> (não há vento), com características constantes e bem definidas;</li>
+          <li><b>Terra</b> → <b>plana e imóvel</b>;</li>
+          <li><b>Gravidade</b> → <b>constante</b> em grandeza e direção;</li>
+          <li><b>Trajetória</b> → <b>plana e ASSIMÉTRICA</b>, no plano vertical que contém a linha de projeção (trajetória de referência/fictícia).</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>
+        Obtida a solução do Problema Principal, introduzem‑se as correções (Problemas Secundários: atmosfera, Terra, projétil), <b>separadamente</b>, levando à <b>trajetória real = curva reversa</b>. Coordenadas especiais: na origem x₀=y₀=t₀=0, φ₀=φ (ângulo de projeção), V=V₀; no vértice y=y<sub>s</sub>, φ=0; no ponto de queda y=0, ω&lt;0, V=V<sub>ω</sub>&lt;V₀. Comparação: <b>vácuo</b> = parábola simétrica; <b>Problema Principal</b> = curva plana <b>assimétrica</b> (alcance no ar ≪ alcance no vácuo: ex. Vickers 114,3 mm/55 → 24.000 jd reais vs 90.000 jd no vácuo).</div>
+      <div class="gallery">
+        <img src="prints/q2_pp_simplif_1.png" alt="Aula 3.3 — Simplificações, coordenadas especiais e comparação de trajetórias" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pp_simplif_2.png" alt="Aula 3.3 — Simplificações, coordenadas especiais e comparação de trajetórias" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pp_simplif_3.png" alt="Aula 3.3 — Simplificações, coordenadas especiais e comparação de trajetórias" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pp_simplif_4.png" alt="Aula 3.3 — Simplificações, coordenadas especiais e comparação de trajetórias" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.3 — Simplificações, coordenadas especiais e comparação de trajetórias</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.3 · Definição do Problema Secundário <span class="tag">Aulas 3.4 / 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Defina Problema Secundário" / "o que é trajetória perturbada?".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        O <span class="k">Problema Secundário</span> compreende <b>os demais fatores</b> (todos exceto gravidade e resistência do ar). Cada hipótese simplificadora do Problema Principal dá origem a um problema secundário:
+        <ul class="tight">
+          <li><b>Atmosfera</b> → vento e variação de densidade;</li>
+          <li><b>Terra</b> → curvatura, rotação e variação da gravidade;</li>
+          <li><b>Projétil</b> → perturbações iniciais, rotação em torno do próprio eixo, nutação e precessão.</li>
+        </ul>
+        <span class="term">Trajetória Perturbada</span> = a descrita sob ação de uma perturbação; é uma <b>curva reversa</b>. O vento transversal, a rotação do projétil e a rotação da Terra <b>tiram o projétil do Plano de Projeção</b>.</div>
+      <div class="box apro"><h4>Aprofundamento</h4>Curva <b>plana</b> (referência, Problema Principal) → curva <b>reversa</b> (real, após secundários). As correções de cada problema secundário são aplicadas separadamente sobre a trajetória de referência.</div>
+      <div class="gallery">
+        <img src="prints/q2_ps_1.png" alt="Aula 3.4 — Problemas secundários e trajetória perturbada (curva reversa)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_ps_2.png" alt="Aula 3.4 — Problemas secundários e trajetória perturbada (curva reversa)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_ps_3.png" alt="Aula 3.4 — Problemas secundários e trajetória perturbada (curva reversa)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Problemas secundários e trajetória perturbada (curva reversa)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.4 · Efeito sobre rotação do CG — Precessão × Nutação <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Qual movimento faz o eixo oscilar em torno da tangente?" (Precessão) / "Qual tem efeito passageiro?" (Nutação).</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <div class="grid2">
+          <div class="box prof" style="margin:0"><h4>Precessão</h4>Provoca <b>dois efeitos</b>: (1) variação da obliquidade; (2) tendência do eixo a <b>oscilar em torno da tangente</b> à trajetória. É a razão de o projétil <b>atingir o alvo de ogiva</b>. <b>Velocidade de precessão (ρ<sub>p</sub>)</b> = rapidez de um giro completo em torno da tangente.</div>
+          <div class="box apro" style="margin:0"><h4>Nutação</h4>Efeito <b>passageiro</b>, tende a se anular no voo. As perturbações iniciais fazem o eixo descrever <b>pequenos círculos (festões de nutação)</b>, como vibrações.</div>
+        </div></div>
+      <div class="box apro"><h4>Aprofundamento — mecanismo da precessão (raiamento destrógiro)</h4>
+        A resistência do ar aumenta a pressão na parte anterior (centro da ogiva). A força no CP (avante do CG) geraria um momento que faria a ogiva <b>subir</b>; mas a inércia giroscópica gera o <b>Momento de Precessão (M)</b> que, em vez disso, desvia o eixo para a <b>direita</b>. A pressão migra então para a esquerda → eixo para baixo → para a parte superior → eixo para a esquerda → de volta ao início. Assim o eixo <b>oscila em torno da tangente</b>. Resultado líquido: R<sub>t</sub> passa mais tempo à direita → <b>derivação para a direita</b>.</div>
+      <div class="gallery">
+        <img src="prints/q2_precessao_1.png" alt="Aula 3.6 — Precessão (definição, momento, oscilação) e nutação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_precessao_2.png" alt="Aula 3.6 — Precessão (definição, momento, oscilação) e nutação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_precessao_3.png" alt="Aula 3.6 — Precessão (definição, momento, oscilação) e nutação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_precessao_4.png" alt="Aula 3.6 — Precessão (definição, momento, oscilação) e nutação" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Precessão (definição, momento, oscilação) e nutação</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.5 · Raciocínio de tiro — Coriolis e Derivação (N/S, tangenciando) <span class="tag">Aulas 3.5 / 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Atirando no hemisfério norte... / sul... / tangenciando o Equador...". Combina <b>Coriolis</b> (rotação da Terra) com <b>derivação</b> (rotação do projétil).</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <b>Coriolis (rotação da Terra):</b> Norte → cai à <b>direita</b>; Sul → cai à <b>esquerda</b>. Só em médio/longo alcance e quando o Plano de Tiro ≠ L–O.<br><br>
+        <b>Derivação (rotação do projétil em torno do próprio eixo):</b> independe do hemisfério; é função do <b>sentido do raiamento</b> — <b>destrógiro → direita (+)</b>; sinistrógiro → esquerda (−). Decorre da precessão (R<sub>t</sub> mais tempo à direita).</div>
+      <div class="box note"><h4>🧠 Como montar a resposta</h4>São <b>dois efeitos distintos</b>: Coriolis depende do <b>hemisfério/latitude/azimute</b>; a Derivação depende do <b>raiamento</b> (constante). No eixo Leste–Oeste, Coriolis em deflexão tende a se anular; a derivação permanece. Some os dois efeitos para o desvio total.</div>
+      <div class="gallery">
+        <img src="prints/q2_coriolis_rac_1.png" alt="Aula 3.5 — Coriolis: visão de dentro × de fora do sistema (pseudoforça)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_coriolis_rac_2.png" alt="Aula 3.5 — Coriolis: visão de dentro × de fora do sistema (pseudoforça)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_coriolis_rac_3.png" alt="Aula 3.5 — Coriolis: visão de dentro × de fora do sistema (pseudoforça)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.5 — Coriolis: visão de dentro × de fora do sistema (pseudoforça)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.6 · Vento Balístico e Densidade Balística <span class="tag">Aula 3.4</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Defina vento balístico / densidade balística" / "para que serve a tabela de camadas?".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <ul class="tight">
+          <li><span class="k">Vento Balístico (Wb)</span> — vento <b>fictício, constante</b>, que substitui (para os cálculos do tiro) o vento real que varia com a altitude. Sua intensidade é a <b>média ponderada</b> das médias de cada camada que o projétil atravessa. O tempo de permanência em cada camada é diferente → <b>pesos diferentes</b>. Dado em <b>rumo e intensidade</b>.</li>
+          <li><span class="k">Densidade Balística</span> — densidade do ar <b>fictícia, constante</b>, que substitui (para os cálculos) a densidade real, que varia com a altitude.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>A atmosfera é dividida em <b>camadas</b> por altitude. A <b>ordenada máxima</b> (Coluna 8 da tábua) define qual linha/peso usar. Na prática, os navios acompanham com radar de DT um <b>balão meteorológico</b> envolto em tela refletora; o computador calcula o Wb (rumo + intensidade). Modelo de atmosfera: <b>ISA — International Standard Atmosphere</b> (latitudes médias do HN). Cálculo numérico em <a href="#q44" style="color:var(--gold)">Q4.4</a>.</div>
+      <div class="gallery">
+        <img src="prints/q2_ventobal_1.png" alt="Aula 3.4 — Vento balístico e tabela de pesos por camada" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_ventobal_2.png" alt="Aula 3.4 — Vento balístico e tabela de pesos por camada" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Vento balístico e tabela de pesos por camada</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.7 · Centro de Pressão (definição e comportamento) <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Defina Centro de Pressão" / "onde fica em relação ao CG?".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <span class="term">Centro de Pressões (CP)</span> = ponto de aplicação da <b>resultante R' das forças de pressão</b> (resistência do ar), numa direção próxima à da velocidade (V). Os projéteis têm forma geométrica adequada para o <b>CP ficar AVANTE do CG</b>. Reduzindo R' ao CG, obtém‑se a resultante R no CG e o respectivo <b>momento (M)</b> — que, com a inércia giroscópica, gera a precessão.</div>
+      <div class="box apro"><h4>Aprofundamento — análise da resistência do ar</h4>
+        Decompondo R na direção do movimento: <b>R<sub>a</sub> (resistência ao avanço)</b> e, perpendicular, <b>R<sub>t</sub> (portância/sustentação, contida no PdR)</b>. Definições: <b>Plano de Resistência (PdR)</b> = definido pela tangente à trajetória e pelo eixo do projétil; <b>Obliquidade (τ)</b> = ângulo entre a tangente e o eixo do projétil; <b>ângulo α</b> = entre o PdR e o plano vertical que contém a tangente. O ponto de aplicação da pressão <b>migra</b> sobre a ogiva ao longo do voo. No <b>Efeito Magnus</b>, há contribuição para a estabilidade quando o CP fica <b>a ré</b> do CG.</div>
+      <div class="gallery">
+        <img src="prints/q2_cp_1.png" alt="Aula 3.6 — Forma do projétil (CG/CP) e decomposição da resistência (Ra/Rt)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_cp_2.png" alt="Aula 3.6 — Forma do projétil (CG/CP) e decomposição da resistência (Ra/Rt)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_cp_3.png" alt="Aula 3.6 — Forma do projétil (CG/CP) e decomposição da resistência (Ra/Rt)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Forma do projétil (CG/CP) e decomposição da resistência (Ra/Rt)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.8 · Perturbações Iniciais (chicotada, vento transversal...) <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Cite as perturbações iniciais" / "o que é chicotada?". São <b>6 causas</b>.</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        Perturbações iniciais = <b>ações violentas de muito curta duração</b>. Causas:
+        <ul class="tight">
+          <li><b>a) Anel de centragem</b> — ao ultrapassar a boca, o eixo tende a desviar (apoiado só pelo anel de forçamento + gravidade);</li>
+          <li><b>b) Anel de forçamento</b> — ao ultrapassar a boca, gases escoam pelo espaço culote/raiamento → turbilhonamento;</li>
+          <li><b>c) Reinflamação dos gases</b> — gases quentes em contato com o ar criam perturbações;</li>
+          <li><b>d) Recuo do canhão</b> — desvia ligeiramente a direção da VI;</li>
+          <li><b>e) Chicotada</b> — o tubo (em balanço pelos munhões) encurva pela gravidade e, ao ser pressurizado, <b>volta violentamente à forma original</b>, ampliando a perturbação;</li>
+          <li><b>f) Vento transversal</b> à boca — pode ampliar o <b>ângulo de salto (j)</b>.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>Os efeitos são inconvenientes para a precisão por terem <b>caráter extremamente variável</b> → <b>não há correção padronizada</b> para compensá‑las; a solução é <b>reduzir as causas</b> (ver 2.9).</div>
+      <div class="gallery">
+        <img src="prints/q2_perturbacoes_1.png" alt="Aula 3.6 — Perturbações iniciais: causas, chicotada e efeitos" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_perturbacoes_2.png" alt="Aula 3.6 — Perturbações iniciais: causas, chicotada e efeitos" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_perturbacoes_3.png" alt="Aula 3.6 — Perturbações iniciais: causas, chicotada e efeitos" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Perturbações iniciais: causas, chicotada e efeitos</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.9 · Maneiras de REDUZIR as perturbações iniciais <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Pergunta complementar à 2.8: "como reduzir?".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <ul class="tight">
+          <li><b>Pólvoras mais vivas</b> → para obter <b>pressões menores na boca</b> (curva "A" mais viva que "B", mesma VI mas menor pressão na boca → menos perturbação inicial);</li>
+          <li><b>Freio de boca</b> → reduz o recuo do canhão em torno de <b>25 a 50%</b>.</li>
+        </ul></div>
+      <div class="box note"><h4>Ressalva do slide</h4>A pólvora mais viva exige <b>reforço maior no tubo‑alma</b> (pressão máxima será maior), o que pode <b>aumentar o desgaste</b>.</div>
+      <div class="gallery">
+        <img src="prints/q2_reduzir_1.png" alt="Aula 3.6 — Redução das perturbações: pólvora viva (curvas A/B) e freio de boca" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_reduzir_2.png" alt="Aula 3.6 — Redução das perturbações: pólvora viva (curvas A/B) e freio de boca" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_reduzir_3.png" alt="Aula 3.6 — Redução das perturbações: pólvora viva (curvas A/B) e freio de boca" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Redução das perturbações: pólvora viva (curvas A/B) e freio de boca</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.10 · Definição das LINHAS e alvo aéreo × superfície <span class="tag">Aulas 3.1 / 6.1</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Linha que liga a origem ao alvo = ?" (Linha de Sítio). Diferenciar linhas e ângulos.</div>
+      <div class="box prof"><h4>Resumo do Professor — Linhas</h4>
+        <ul class="tight">
+          <li><span class="k">Linha de Sítio (LdS)</span> — a reta que <b>liga a origem ao alvo</b>.</li>
+          <li><span class="k">Linha de Tiro (LdT)</span> — o <b>prolongamento do eixo geométrico do tubo‑alma</b>.</li>
+          <li><span class="k">Linha de Projeção (LdP)</span> — o <b>suporte do vetor velocidade inicial</b>.</li>
+          <li><b>Plano de Projeção</b> — plano vertical que contém a LdP.</li>
+        </ul>
+        <b>Ângulos:</b> <b>Sítio (E)</b> entre o horizontal e a LdS (+ acima); <b>Elevação (Eg)</b> entre o horizontal e a LdT (= elevação do canhão); <b>Projeção (φ)</b> entre a LdP e o horizontal; <b>Salto (j)</b> entre LdT e LdP (+ quando a LdP está acima da LdT).</div>
+      <div class="box prof"><h4>Resumo — Alvo de Superfície × Aéreo (Aula 6.1)</h4>
+        O <b>Problema do Tiro Antiaéreo</b> é mais complicado que o de superfície: envolve <b>maior velocidade do alvo</b> e a sua <b>altitude (sítio/elevação)</b>. Tipos de alvos (Aula 4.2): <b>Aéreos · de Superfície · em Terra</b> (estes com tipo, tamanho e proteção).</div>
+      <div class="box apro"><h4>Aprofundamento — pontos da trajetória</h4>
+        <b>Origem (O)</b> = CG do projétil ao deixar a boca; <b>Vértice (S)</b> = ponto de ordenada máxima; <b>Ponto de Queda (Q)</b> = onde a trajetória encontra o plano horizontal da origem (abscissa = <b>Alcance x</b>); <b>Ponto de chegada/impacto</b> = onde encontra um obstáculo. <b>Inclinação da trajetória (θ)</b>: positiva até o vértice, nula no vértice, negativa depois. <b>Ângulo de queda (ω)</b> = módulo da inclinação no ponto de queda. <b>Afastamento (z)</b> = distância da trajetória ao plano de projeção.</div>
+      <div class="gallery">
+        <img src="prints/q2_linhas_1.png" alt="Aula 3.1 — Pontos da trajetória, linhas (LdS/LdT/LdP) e ângulos" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_linhas_2.png" alt="Aula 3.1 — Pontos da trajetória, linhas (LdS/LdT/LdP) e ângulos" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_linhas_3.png" alt="Aula 3.1 — Pontos da trajetória, linhas (LdS/LdT/LdP) e ângulos" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.1 — Pontos da trajetória, linhas (LdS/LdT/LdP) e ângulos</div>
+      </div>
+      <div class="gallery">
+        <img src="prints/q2_alvolinhas_1.png" alt="Aula 6.1 — Alvo de superfície × alvo aéreo (problema antiaéreo)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_alvolinhas_2.png" alt="Aula 6.1 — Alvo de superfície × alvo aéreo (problema antiaéreo)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 6.1 — Alvo de superfície × alvo aéreo (problema antiaéreo)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.11 · Pressão na Balística Interna (3 fases / anel de forçamento) <span class="tag">Aula 2.1</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"A pressão aumenta até romper o anel de forçamento..." → identificar a fase, ordenar as 3 fases, ou dizer onde ocorre a pressão máxima.</div>
+      <div class="box prof"><h4>Resumo do Professor — 3 FASES</h4>
+        <ol class="tight">
+          <li><b>Combustão em vaso fechado</b> — a pólvora deflagra, a pressão aumenta; ao atingir a <b>Pressão de Forçamento</b> ocorre o <b>corte do metal do anel de forçamento</b> pelos filetes do raiamento e o projétil <b>começa o movimento</b> (c = c₀);</li>
+          <li><b>Combustão</b> — o movimento aumenta o volume (pressão tende a cair) enquanto a deflagração continua (pressão tende a subir); no <b>equilíbrio</b> → <mark>Pressão Máxima</mark> (c₀ &lt; c ≤ c₁);</li>
+          <li><b>Expansão</b> — cessa a combustão, a geração de gases termina, a pressão cai mais rapidamente até o projétil deixar o canhão (c₁ ≤ c ≤ c<sub>b</sub>).</li>
+        </ol>
+        <b>Pressão máxima</b> = ponto do percurso em que a tendência de <b>aumento</b> (queima) é <b>equilibrada</b> pela tendência de <b>diminuição</b> (expansão do volume atrás do projétil).</div>
+      <div class="box apro"><h4>Aprofundamento</h4>Volumes: <b>c₀</b> (capacidade da câmara), <b>c</b> (atrás do projétil em posição qualquer), <b>c₁</b> (fim da combustão), <b>c<sub>b</sub></b> (boca). Conhecer a curva permite <b>dimensionar as seções do tubo</b> (tudo entre a cunha e o ponto de pressão máxima sofre a pressão máxima). Medição: <b>manômetro Crusher</b> (cilindro de cobre que se deforma; mede só a pressão máxima; simples, barato, pouco preciso) e <b>manômetro Piezoelétrico</b> (registro preciso e contínuo da curva P×Tempo, usa cristais). Muda‑se a curva mudando o <b>grão da pólvora</b> (degressivo, neutro, progressivo).</div>
+      <div class="gallery">
+        <img src="prints/q2_pressao_1.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pressao_2.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pressao_3.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pressao_4.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pressao_5.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_pressao_6.png" alt="Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 2.1 — As três fases da pressão no tubo-alma e a curva de pressões</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.12 · Velocidade Inicial (VI) na boca do canhão <span class="tag">Aulas 1.1 / 2.2</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Do que depende a VI?" / "fatores que a influenciam" / faixa de valores.</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        A VI é <b>proporcional à energia comunicada ao projétil</b>; depende do trabalho dos gases (deflagração da pólvora = carga de projeção), a altas temperaturas e pressões. Depende de <b>arma, projétil e quantidade de pólvora</b>. Valores atuais <b>entre 300 m/s e 1.500 m/s</b>.
+        <br><br><b>Fatores que influenciam a VI</b> (Aula 2.2):
+        <ul class="tight">
+          <li>Comprimento do tubo‑alma;</li><li>Peso do projétil;</li>
+          <li>Temperatura da pólvora;</li><li>Temperatura do tubo;</li>
+          <li>Desgaste do tubo‑alma.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>O <b>desgaste</b> reduz a VI: o tubo alarga, o projétil engraza mais adiante, a pressão máxima cai e se desloca → menor VI. Mede‑se a VI com <b>radar Doppler</b> sobre a torreta e corrige‑se por tabelas (nº de tiros × desgaste × VI). Vida útil: <b>grandes canhões ≈ 300 tiros</b>; médio calibre ≈ 1.500 tiros (ou equivalente com carga reduzida).</div>
+      <div class="gallery">
+        <img src="prints/q2_vi_1.png" alt="Aula 2.2 — Velocidade Inicial: definição, fatores e influência do desgaste" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_vi_2.png" alt="Aula 2.2 — Velocidade Inicial: definição, fatores e influência do desgaste" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_vi_3.png" alt="Aula 2.2 — Velocidade Inicial: definição, fatores e influência do desgaste" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 2.2 — Velocidade Inicial: definição, fatores e influência do desgaste</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.13 · Granadas — comuns e especiais (características) <span class="tag">Aula 4.2</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Classifique as granadas" / "característica da granada antiaérea / perfurante".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <div class="grid2">
+          <div class="box prof" style="margin:0"><h4>COMUNS (alto‑explosivas)</h4>Perfurantes e semiperfurantes (AP / SAP), antiaéreas, de bombardeio e pré‑fragmentadas.</div>
+          <div class="box apro" style="margin:0"><h4>ESPECIAIS</h4>Incendiárias, fumígenas, químicas, biológicas, chaffs, radioativas etc. — relacionam‑se diretamente ao respectivo emprego.</div>
+        </div>
+        <ul class="tight" style="margin-top:8px">
+          <li><b>Fragmentação / pré‑fragmentadas</b> — altas velocidades; inúmeros fragmentos do colapso das paredes.</li>
+          <li><b>Antiaérea</b> — centenas de pequenas esferas de metal projetadas num padrão programado (maior probabilidade de acerto).</li>
+          <li><b>Perfurantes / semiperfurantes</b> — para alvos com proteção/blindagem. As <b>SAP são mais usadas</b> hoje nos canhões navais (permitem outros empregos, otimizam paióis). AP = Armour Piercing; SAP = Semi‑Armour Piercing.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>A penetração depende de <b>velocidade restante, ângulo de queda e forma da ogiva</b>; aumenta‑se a pressão sobre o alvo reduzindo a seção reta. Tipos de penetração: <b>ricochete, rejeitado, penetração incompleta, penetração sem explosão e penetração + explosão</b> (efeito desejado). Ângulo de incidência deve ser superior a ~20º. Combinações típicas na <a href="#extra" style="color:var(--gold)">seção extra</a>.</div>
+      <div class="gallery">
+        <img src="prints/q2_granadas_1.png" alt="Aula 4.2 — Tipos de granadas e combinações granada/espoleta/alvo" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_granadas_2.png" alt="Aula 4.2 — Tipos de granadas e combinações granada/espoleta/alvo" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_granadas_3.png" alt="Aula 4.2 — Tipos de granadas e combinações granada/espoleta/alvo" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.2 — Tipos de granadas e combinações granada/espoleta/alvo</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.14 · Espoleta — funcionamento e tipos <span class="tag">Aula 4.2</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>"Cite os tipos de espoleta" / "o que é espoleta de proximidade (VT)?".</div>
+      <div class="box prof"><h4>Resumo do Professor</h4>
+        <b>Quanto à posição:</b> <span class="k">de base</span> (na base do projétil) e <span class="k">de ogiva</span> (na ogiva).<br>
+        <b>Quanto ao acionamento:</b>
+        <ul class="tight">
+          <li><b>Percussão / Impacto (PD — Point Detonation)</b> — acionada com o impacto no alvo;</li>
+          <li><b>Mecânica de Tempo (MT)</b> — acionada por mecanismo marcador de tempo; <b>ajustada antes do disparo</b>;</li>
+          <li><b>Proximidade (VT — Variable Time)</b> — acionada ao <b>detectar o alvo nas proximidades</b>;</li>
+          <li><b>Retardo</b> — acionada após um intervalo de tempo <b>depois do impacto</b>.</li>
+        </ul></div>
+      <div class="box apro"><h4>Aprofundamento</h4>Combinações típicas: alvo protegido → SAP/AP com espoleta <b>de base</b> (podendo ter <b>retardo</b>); alvo em terra → bombardeio/alto‑explosiva com espoleta de impacto; aeronaves/drones → AA de fragmentação com espoleta de <b>proximidade</b>. A espoleta de aproximação é um sensor <b>eletrostático</b> (Aula 6.4).</div>
+      <div class="gallery">
+        <img src="prints/q2_espoletas_1.png" alt="Aula 4.2 — Tipos de espoletas (incl. espoleta de retardo)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_espoletas_2.png" alt="Aula 4.2 — Tipos de espoletas (incl. espoleta de retardo)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.2 — Tipos de espoletas (incl. espoleta de retardo)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>2.15 · Classificação do dano (% de avaria × tipo de fogo) <span class="tag">Aula 4.2</span></summary>
+    <div class="subbody">
+      <div class="box note"><h4>⚠️ Correção em relação ao seu resumo</h4>
+        O termo correto do slide é <b>Inquietação</b> (não "Intimidação") e a faixa de destruição é <b>acima de 50%</b> (não "100%"). Use os termos exatos abaixo.</div>
+      <div class="box cai"><h4>Como pode cair</h4>"Avaria de X% corresponde a qual tipo de fogo?" — decore as 3 faixas.</div>
+      <div class="box prof"><h4>Resumo do Professor (tabela exata)</h4>
+        <table>
+          <tr><th>% de avaria sofrida pelo alvo</th><th>Tipo de efeito (fogo)</th></tr>
+          <tr><td>0 a 20%</td><td><span class="k">Inquietação</span></td></tr>
+          <tr><td>20 a 50%</td><td><span class="k">Neutralização</span></td></tr>
+          <tr><td>Acima de 50%</td><td><span class="k">Destruição</span></td></tr>
+        </table>
+        Definições: <b>Inquietação</b> = fogo contínuo ou em certa frequência (salvas); <b>Neutralização</b> = o alvo perde a capacidade da atividade‑fim <b>por determinado período</b>; <b>Destruição</b> = perda da capacidade <b>em definitivo</b>.</div>
+      <div class="box apro"><h4>Aprofundamento</h4>Em <b>Apoio de Fogo Naval</b> acrescentam‑se dois tipos quanto ao efeito: <b>fogo iluminativo</b> e <b>fogo de interdição</b> (ex.: interromper vias de acesso). A escolha do tipo/quantidade de munição depende das características do alvo e do efeito desejado (carga de arrebentamento + espoleta).</div>
+      <div class="gallery">
+        <img src="prints/q2_dano_1.png" alt="Aula 4.2 — Efeitos sobre o alvo e classificação por % de avaria" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_dano_2.png" alt="Aula 4.2 — Efeitos sobre o alvo e classificação por % de avaria" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q2_dano_3.png" alt="Aula 4.2 — Efeitos sobre o alvo e classificação por % de avaria" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.2 — Efeitos sobre o alvo e classificação por % de avaria</div>
+      </div>
+    </div>
+  </details>
+
+  </div>
+</details>
+
+<!-- ============================ QUESTÃO 3 ============================ -->
+<details class="q" id="q3">
+  <summary>QUESTÃO 3 — Completar (preencha as lacunas) <span class="pts">1,5 pt</span></summary>
+  <div class="qbody">
+    <p style="color:var(--muted)">Conceitos‑chave com perfil de "preencha a lacuna". A palavra que completa está em <span class="k">destaque</span>.</p>
+
+    <details class="sub" open>
+      <summary>Balística Interna & Pressões</summary>
+      <div class="subbody"><ul class="tight">
+        <li>O desenvolvimento das pressões ocorre em <span class="k">TRÊS</span> fases: combustão em vaso fechado, combustão e <span class="k">expansão</span>.</li>
+        <li>O projétil inicia o movimento ao atingir a <span class="k">Pressão de Forçamento</span>, com o corte do <span class="k">anel de forçamento</span> pelos filetes do raiamento.</li>
+        <li>A pressão máxima ocorre quando a tendência de aumento (queima) é <span class="k">equilibrada</span> pela tendência de diminuição (expansão do volume).</li>
+        <li>A VI atual situa‑se entre <span class="k">300</span> m/s e <span class="k">1.500</span> m/s e é <span class="k">proporcional</span> à energia comunicada ao projétil.</li>
+        <li>O manômetro tipo <span class="k">Crusher</span> mede apenas a pressão máxima; o <span class="k">piezoelétrico</span> dá registro preciso e contínuo (P×Tempo).</li>
+        <li>O desgaste do tubo é produzido por elevada temperatura dos gases, <span class="k">erosão</span> e atrito do projétil.</li>
+        <li>A operação para fazer desaparecer o depósito de cobre é o <span class="k">descobreamento</span> (a MB adota o <span class="k">químico</span>).</li>
+        <li>A MB mede a VI atual com radar <span class="k">Doppler</span>.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>Trajetória, Vácuo & Problema Principal</summary>
+      <div class="subbody"><ul class="tight">
+        <li>No vácuo a trajetória é uma <span class="k">parábola</span> (curva plana e <span class="k">simétrica</span>); no Problema Principal é plana e <span class="k">assimétrica</span>; a real é uma curva <span class="k">reversa</span>.</li>
+        <li>O Problema Principal engloba a <span class="k">aceleração da gravidade</span> e a <span class="k">resistência do ar</span>; o projétil é tratado como uma <span class="k">partícula</span>.</li>
+        <li>Alcance máximo (vácuo) ocorre com ângulo de projeção de <span class="k">45º</span>; pode‑se bater um alvo com a trajetória baixa (φ&lt;45º) e a <span class="k">alta</span> (complemento, 90º−φ).</li>
+        <li>Força de arrasto aerodinâmico: F<sub>D</sub> = <span class="k">½·ρ·V²·S·C<sub>D</sub></span>.</li>
+        <li>O coeficiente de arrasto C<sub>D</sub> aumenta consideravelmente perto de <span class="k">Mach 1</span> (velocidade do som ≈ <span class="k">340</span> m/s).</li>
+        <li>A envoltória das ondas de choque é o <span class="k">cone de Mach</span>; quanto maior a velocidade, <span class="k">menor</span> o ângulo de abertura.</li>
+        <li>A munição <span class="k">base bleed</span> reduz o arrasto de base em ~50% e aumenta o alcance em ~30%.</li>
+        <li>LdS liga a <span class="k">origem ao alvo</span>; LdT é o prolongamento do <span class="k">eixo do tubo‑alma</span>; LdP é o suporte do <span class="k">vetor velocidade inicial</span>.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>Problemas Secundários (Atmosfera / Terra / CG)</summary>
+      <div class="subbody"><ul class="tight">
+        <li>Vento Balístico e Densidade Balística são grandezas <span class="k">fictícias</span> e <span class="k">constantes</span> que substituem os valores reais (que variam com a <span class="k">altitude</span>).</li>
+        <li>Coriolis: hemisfério Norte cai à <span class="k">direita</span>; hemisfério Sul cai à <span class="k">esquerda</span>.</li>
+        <li>Velocidade angular da Terra = <span class="k">0,00007292</span> rad/s; V<sub>t</sub> no Equador ≈ <span class="k">900</span> nós.</li>
+        <li>O Centro de Pressão (CP) fica <span class="k">avante</span> do Centro de Gravidade (CG).</li>
+        <li>A <span class="k">precessão</span> faz o eixo oscilar em torno da tangente (atinge o alvo de <span class="k">ogiva</span>); a <span class="k">nutação</span> tem efeito passageiro (festões).</li>
+        <li>Raiamento destrógiro → derivação para a <span class="k">direita</span> (+).</li>
+        <li>O Efeito Magnus produz pequeno <span class="k">aumento</span> no alcance.</li>
+        <li>O freio de boca reduz o recuo em torno de <span class="k">25 a 50%</span>.</li>
+        <li>Obliquidade (τ) = ângulo entre a tangente à trajetória e o <span class="k">eixo do projétil</span>.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>Balística de Efeitos & Probabilidade</summary>
+      <div class="subbody"><ul class="tight">
+        <li>A área (elíptica) em que se distribuem os tiros é a <span class="k">zona de dispersão</span>; seu maior eixo é na direção <span class="k">do tiro</span>.</li>
+        <li>O valor médio das variáveis X e Z é o <span class="k">Ponto Médio de Impacto (PMI)</span> ou centro absoluto de tiro.</li>
+        <li>O desvio é o <span class="k">valor absoluto</span> do erro; o desvio médio (m) é a <span class="k">média aritmética</span> dos desvios.</li>
+        <li>O <span class="k">desvio médio quadrático (Q)</span> testa se a série satisfaz à lei de <span class="k">Gauss</span>; quanto mais próximo de <span class="k">π/2 (1,57)</span>, maior a confiança.</li>
+        <li>Faixas de efeito: 0–20% <span class="k">Inquietação</span>; 20–50% <span class="k">Neutralização</span>; acima de 50% <span class="k">Destruição</span>.</li>
+        <li>Reação lenta da pólvora = <span class="k">deflagração</span> (≈100 m/s); reação do alto‑explosivo = <span class="k">detonação</span> (≈7.000 m/s).</li>
+        <li>Apenas os alto‑explosivos possuem <span class="k">brisância</span> (capacidade de fragmentação).</li>
+        <li>Pólvora negra ≈ <span class="k">75%</span> nitrato de potássio, <span class="k">15%</span> carvão, <span class="k">10%</span> enxofre.</li>
+        <li>A carga colocada na câmara da granada é a carga de <span class="k">arrebentamento</span>; a que dá a VI é a carga de <span class="k">projeção</span>.</li>
+      </ul></div>
+    </details>
+
+    <details class="sub">
+      <summary>Tábua de Tiro & Problema do Tiro</summary>
+      <div class="subbody"><ul class="tight">
+        <li>Tábua de Tiro = conjunto de dados da trajetória inseridos no <span class="k">computador</span> (elemento de controle); cada arma tem a sua.</li>
+        <li>O Problema do Tiro divide‑se em problema <span class="k">cinemático</span> (posição futura do alvo) e problema <span class="k">balístico</span> (correções).</li>
+        <li>A solução do problema de tiro é um processo <span class="k">iterativo</span>, que para quando a diferença entre os tempos de voo for &lt; <span class="k">10⁻⁵</span> s.</li>
+        <li>Correção balística total = correção do <span class="k">canhão</span> + da <span class="k">direção</span> + <span class="k">arbitrária</span>.</li>
+        <li>Componentes do sistema de armas: elementos de <span class="k">detecção</span>, de <span class="k">controle</span>, de <span class="k">lançamento</span> e a <span class="k">munição</span>.</li>
+        <li>A munição é classificada como P (Pronto), BUP, US e <span class="k">IMP</span> (Imprestável).</li>
+      </ul></div>
+    </details>
+  </div>
+</details>
+
+<!-- ============================ QUESTÃO 4 ============================ -->
+<details class="q" id="q4">
+  <summary>QUESTÃO 4 — Problemas Matemáticos <span class="pts">4,5 pts</span></summary>
+  <div class="qbody">
+
+  <div class="box note"><h4>📐 Formulário‑mestre (Problema Principal — C<sub>D</sub> constante)</h4>
+    <div class="formula"><span class="lbl">Constante k₁ — USE 10 CASAS DECIMAIS</span>
+      S = π·d²/4 &nbsp;|&nbsp; <b>k₁ = ρ·S·C<sub>D</sub> / (2·m)</b> &nbsp;|&nbsp; V<sub>x0</sub> = V₀·cos φ &nbsp;|&nbsp; V<sub>y0</sub> = V₀·sen φ
+    </div>
+    <div class="formula"><span class="lbl">Elementos da trajetória numa abscissa x</span>
+      ① V<sub>x</sub> = V<sub>x0</sub> · e^(−k₁·x)<br>
+      ② t = (1/k₁) · ( 1/V<sub>x</sub> − 1/V<sub>x0</sub> )<br>
+      ③ V<sub>y</sub> = (V<sub>x</sub>/V<sub>x0</sub>)·V<sub>y0</sub> − [ g / (2·k₁·V<sub>x0</sub>) ]·( V<sub>x0</sub>/V<sub>x</sub> − V<sub>x</sub>/V<sub>x0</sub> )<br>
+      ④ V = √(V<sub>x</sub>² + V<sub>y</sub>²)<br>
+      ⑤ Y = x·tan φ − [ g / (2·k₁·V<sub>x0</sub>²) ]·[ (e^(2·k₁·x) − 1)/(2·k₁) − x ]<br>
+      ⑥ Θ = arctan( V<sub>y</sub> / V<sub>x</sub> )
+    </div>
+    <p class="src">Fórmulas do Problema Principal (Aula 3.3, slides 85–87) reescritas em forma limpa e <b>validadas</b> (reproduzem exatamente a tabela de respostas do professor). Há ainda os casos C<sub>D</sub> ∝ 1/M (k₂) e C<sub>D</sub> ∝ 1/√M (k₃) — ver galeria.</p>
+  </div>
+
+  <details class="sub" id="q41" open>
+    <summary>4.1 · Problema Principal (Partes A e B) — k₁ com 10 casas <span class="tag">Aula 3.3</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Mesmo enunciado do professor: canhão 114,3 mm, φ=5º, granada 28 kg, C<sub>D</sub>=0,21, V₀=900 m/s. Pede‑se, para abscissas dadas: (A) velocidade e tempo de voo; (B) ordenada e inclinação. Dados: g=9,81 m/s²; ρ=1,203 kg/m³.</div>
+
+      <div class="step"><b>Passo 0 — Constante k₁ (atenção às 10 casas!):</b><br>
+        S = π·(0,1143)²/4 = <b>0,010260826 m²</b><br>
+        k₁ = (1,203 × 0,010260826 × 0,21) / (2 × 28) = <span class="ans">k₁ = 4,62892 × 10⁻⁵ m⁻¹ = 0,0000462892 m⁻¹</span><br>
+        V<sub>x0</sub> = 900·cos 5º = <b>896,6 m/s</b> · V<sub>y0</sub> = 900·sen 5º = <b>78,44 m/s</b><br>
+        <span class="src">⚠️ Não arredonde k₁: e^(−k₁·x) amplifica erros. Carregue 0,0000462892.</span></div>
+
+      <p style="color:var(--muted);margin:12px 0 4px"><b>Resolução completa para x = 2000 m (modelo — repita para 4000 e 6000):</b></p>
+      <div class="step"><b>① V horizontal:</b> V<sub>x</sub> = 896,6·e^(−0,0000462892·2000) = 896,6·e^(−0,0925784) → <span class="ans">V<sub>x</sub> = 817,3 m/s</span></div>
+      <div class="step"><b>(A) Tempo de voo:</b> t = (1/k₁)·(1/817,3 − 1/896,6) = (1/0,0000462892)·(0,00010822) → <span class="ans">t = 2,34 s</span></div>
+      <div class="step"><b>① V vertical:</b> V<sub>y</sub> = (817,3/896,6)·78,44 − [9,81/(2·k₁·896,6)]·(896,6/817,3 − 817,3/896,6) = 71,5 − 21,9 → <span class="ans">V<sub>y</sub> = 49,6 m/s</span></div>
+      <div class="step"><b>(A) Velocidade da granada:</b> V = √(817,3² + 49,6²) → <span class="ans">V = 818,8 m/s</span></div>
+      <div class="step"><b>(B) Ordenada:</b> Y = 2000·tan5º − [9,81/(2·k₁·896,6²)]·[ (e^(2·k₁·2000)−1)/(2·k₁) − 2000 ] = 174,98 − 25,99 → <span class="ans">Y = 149,0 m</span></div>
+      <div class="step"><b>(B) Inclinação:</b> Θ = arctan(49,6/817,3) → <span class="ans">Θ = 3,47º</span></div>
+
+      <p style="color:var(--muted);margin:14px 0 4px"><b>Tabela de respostas (conferência) — do próprio slide:</b></p>
+      <table>
+        <tr><th>x (m)</th><th>V<sub>x</sub></th><th>t (s)</th><th>V<sub>y</sub></th><th>V</th><th>Y (m)</th><th>Θ (º)</th></tr>
+        <tr><td>2000</td><td>817,3</td><td>2,34</td><td>49,6</td><td>818,8</td><td>149,0</td><td>3,47</td></tr>
+        <tr><td>4000</td><td>745,0</td><td>4,90</td><td>21,2</td><td>745,3</td><td>239,1</td><td>1,63</td></tr>
+        <tr><td>6000</td><td>679,2</td><td>7,71</td><td>−7,1</td><td>679,2</td><td>258,3</td><td>−0,60</td></tr>
+      </table>
+      <div class="box note"><h4>Bônus do slide</h4>Ordenada máxima (V<sub>y</sub>=0): t=6,98 s, x=5498,46 m, <b>Y<sub>máx</sub>=260,8 m</b>. Alcance (Y=0, método numérico): x≈10200 m, t≈14,54 s, V≈563,1 m/s, ω≈−6,82º.</div>
+      <div class="gallery">
+        <img src="prints/q4_pp_1.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_2.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_3.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_4.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_5.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_6.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_pp_7.png" alt="Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.3 — Exercício do Problema Principal resolvido (enunciado, k₁, Vx, t, Y, Θ e tabela)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub" id="q42">
+    <summary>4.2 · Problema Secundário — Vento Transversal (derivação) <span class="tag">Aula 3.4</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Calcular a <b>derivação Z</b> (afastamento) provocada pelo vento transversal em cada ponto da trajetória.</div>
+      <div class="box prof"><h4>Fórmula do Professor</h4>
+        <div class="formula"><span class="lbl">Derivação por vento transversal</span><b>Z = W<sub>z</sub> · ( t − X/V<sub>x0</sub> )</b></div>
+        W<sub>z</sub> = vento transversal (mesma unidade de V); t = tempo de voo real; X/V<sub>x0</sub> = "tempo sem arrasto". O vento transversal <b>não afeta</b> o movimento vertical.</div>
+      <div class="step"><b>Exemplo do slide</b> — V₀=2.800 pés/s, φ=0º19', W<sub>z</sub>=10 MPH. Conversões: 10 MPH = (10·5280)/3600 = <b>14,67 pés/s</b>; 1 jd = 3 pés.<br>
+        x=100 jd (=300 pés): t=0,112 s; X/V<sub>x0</sub>=300/(2800·cos0º19')≈0,107 s.<br>
+        Z = 14,67·(0,112 − 0,107) = 0,0734 pés ×12 → <span class="ans">Z ≈ 0,9 pol</span></div>
+      <table>
+        <tr><th>Dist. (jd)</th><th>t (s)</th><th>X/V<sub>x0</sub> (s)</th><th>Z (pol)</th></tr>
+        <tr><td>100</td><td>0,112</td><td>0,107</td><td>0,9</td></tr>
+        <tr><td>200</td><td>0,234</td><td>0,214</td><td>3,5</td></tr>
+        <tr><td>300</td><td>0,368</td><td>0,321</td><td>8,3</td></tr>
+        <tr><td>400</td><td>0,516</td><td>0,429</td><td>15,3</td></tr>
+        <tr><td>500</td><td>0,680</td><td>0,536</td><td>25,3</td></tr>
+        <tr><td>600</td><td>0,863</td><td>0,643</td><td>38,7</td></tr>
+      </table>
+      <div class="gallery">
+        <img src="prints/q4_vtransv_1.png" alt="Aula 3.4 — Vento transversal: equações e cálculo da derivação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vtransv_2.png" alt="Aula 3.4 — Vento transversal: equações e cálculo da derivação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vtransv_3.png" alt="Aula 3.4 — Vento transversal: equações e cálculo da derivação" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vtransv_4.png" alt="Aula 3.4 — Vento transversal: equações e cálculo da derivação" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Vento transversal: equações e cálculo da derivação</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub" id="q43">
+    <summary>4.3 · Problema Secundário específico — Vento Longitudinal <span class="tag">Aula 3.4</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Mesmo canhão do 4.1, agora com <b>vento de 40 nós no plano de tiro, no sentido do alvo (favorável)</b>.</div>
+      <div class="box prof"><h4>Fórmulas do Professor</h4>
+        <div class="formula"><span class="lbl">Vento longitudinal (W<sub>x</sub>); favorável +, contrário −</span>
+          Velocidade c/ vento: <b>V<sub>x</sub>[w] = V<sub>x</sub> + 2·W<sub>x</sub>·( 1 − V<sub>x</sub>/V<sub>x0</sub> )</b><br>
+          Ordenada c/ vento: &nbsp;Y[w] = Y − V<sub>y</sub>·( t − [t] )<br>
+          Inclinação: &nbsp;tan Θ = V<sub>y</sub>/V<sub>x</sub>[w] &nbsp;<span class="src">(V<sub>y</sub> não varia com vento longitudinal)</span>
+        </div>
+        Conversão: 40 nós = 40·1852/3600 = <b>20,6 m/s</b>.</div>
+      <div class="step"><b>Velocidade (x=2000):</b> V<sub>x</sub>=817,3. V<sub>x</sub>[w] = 817,3 + 2·20,6·(1 − 817,3/896,6) = 817,3 + 41,2·0,08845 → <span class="ans">V<sub>x</sub>[w] = 820,9 m/s</span></div>
+      <div class="step"><b>Tempo (favorável → menor):</b> [t](2000) ≈ <span class="ans">2,33 s</span> (sem vento: 2,34 s)</div>
+      <div class="step"><b>Ordenada:</b> Y[w](2000) = 149,0 − 49,6·(2,34 − 2,33) → <span class="ans">Y[w] ≈ 148,5 m</span></div>
+      <div class="step"><b>Inclinação:</b> Θ = arctan(49,6/820,9) → <span class="ans">Θ ≈ 3,46º</span></div>
+      <table>
+        <tr><th>x (m)</th><th>V<sub>x</sub>[w]</th><th>[t] (s)</th><th>Y[w] (m)</th><th>Θ[w] (º)</th></tr>
+        <tr><td>2000</td><td>820,9</td><td>2,33</td><td>148,5</td><td>3,46</td></tr>
+        <tr><td>4000</td><td>752,0</td><td>4,88</td><td>238,7</td><td>1,61</td></tr>
+        <tr><td>6000</td><td>689,1</td><td>7,66</td><td>258,7</td><td>−0,59</td></tr>
+      </table>
+      <div class="box note"><h4>Sinais</h4>Vento <b>favorável</b>: ↑ V<sub>x</sub>, ↓ tempo de voo, altera ligeiramente Y. Vento <b>contrário</b>: inverte os sinais. A componente <b>vertical V<sub>y</sub> não muda</b>.</div>
+      <div class="gallery">
+        <img src="prints/q4_vlong_1.png" alt="Aula 3.4 — Vento longitudinal: enunciado, velocidade e comparação completa" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vlong_2.png" alt="Aula 3.4 — Vento longitudinal: enunciado, velocidade e comparação completa" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vlong_3.png" alt="Aula 3.4 — Vento longitudinal: enunciado, velocidade e comparação completa" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vlong_4.png" alt="Aula 3.4 — Vento longitudinal: enunciado, velocidade e comparação completa" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Vento longitudinal: enunciado, velocidade e comparação completa</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub" id="q44">
+    <summary>4.4 · Vento Balístico — camadas e vento resultante <span class="tag">Aula 3.4</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Dada a ordenada máxima e a intensidade do vento por camada, calcular a <b>intensidade do vento balístico</b> (média ponderada) e o <b>desvio resultante</b>.</div>
+      <div class="box prof"><h4>Método do Professor</h4>
+        <ol class="tight">
+          <li>Com a <b>ordenada máxima (Y<sub>s</sub>)</b>, escolha a <b>linha da tabela</b> (teto da camada ≥ Y<sub>s</sub>).</li>
+          <li>Para cada camada atravessada: <b>Peso (P) × Intensidade (I)</b>.</li>
+          <li>Some os produtos → <b>intensidade do vento balístico (Wb)</b>. Rumo constante → rumo do Wb idem.</li>
+          <li>Decomponha em relação ao Plano de Tiro: <b>W<sub>bx</sub> (longitudinal)</b> e <b>W<sub>bz</sub> (transversal)</b>.</li>
+          <li>Aplique: <b>Z = W<sub>bz</sub>·( t − X/V<sub>x0</sub> )</b>.</li>
+        </ol></div>
+      <div class="step"><b>Exemplo resolvido do slide</b> — V₀=793 m/s; φ=5º; PdT=30º; X=15.600 m; Y<sub>s</sub>=2.650 m; t=42 s. Rumo do vento sempre 180º; intensidades (nós): 5, 6, 6, 7, 7...<br>
+        Y<sub>s</sub>=2.650 ≈ teto 2.700 m → <b>5ª camada</b>. Pesos (linha 2.700): 0,08 / 0,08 / 0,09 / 0,12 / 0,63.</div>
+      <table>
+        <tr><th>Camada</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th></tr>
+        <tr><td>Peso (P)</td><td>0,08</td><td>0,08</td><td>0,09</td><td>0,12</td><td>0,63</td></tr>
+        <tr><td>Intens. (I, nós)</td><td>5</td><td>6</td><td>6</td><td>7</td><td>7</td></tr>
+        <tr><td>P × I</td><td>0,40</td><td>0,48</td><td>0,54</td><td>0,84</td><td>4,41</td></tr>
+      </table>
+      <div class="step"><b>Intensidade do Wb:</b> 0,40+0,48+0,54+0,84+4,41 ≈ <span class="ans">Wb = 6,67 nós, rumo 180º</span></div>
+      <div class="step"><b>Decomposição (PdT=30º):</b> W<sub>bz</sub> = 6,67·sen30º ≈ <b>3,38 nós = 1,72 m/s</b>; W<sub>bx</sub> = 6,67·cos30º (longitudinal).</div>
+      <div class="step"><b>Desvio transversal:</b> Z = (t − X/V<sub>x0</sub>)·W<sub>bz</sub> = (42 − 15600/(793·cos5º))·1,72 = (42 − 19,75)·1,72 → <span class="ans">Z ≈ 38,27 m para a direita</span></div>
+      <div class="box note"><h4>Atenção</h4>Os pesos mudam conforme a <b>linha (ordenada máxima)</b> escolhida — use a tabela exata do slide (abaixo). A ordenada máxima vem da Coluna 8 da Tábua de Tiro.</div>
+      <div class="gallery">
+        <img src="prints/q4_vbal_1.png" alt="Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vbal_2.png" alt="Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vbal_3.png" alt="Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vbal_4.png" alt="Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_vbal_5.png" alt="Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.4 — Vento balístico: tabela, enunciado, produtos P×I e decomposição</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub" id="q45">
+    <summary>4.5 · Probabilidade do Tiro — confiança da série (π/2) <span class="tag">Aula 4.1</span></summary>
+    <div class="subbody">
+      <div class="box cai"><h4>Como pode cair</h4>Dadas duas séries (ou dois valores, ex.: 1,2 e 1,3), dizer qual <b>merece maior confiança</b> e justificar pela <b>proximidade de π/2 (1,57)</b>.</div>
+      <div class="box prof"><h4>Critério do Professor</h4>
+        <div class="formula"><span class="lbl">Desvio médio (m) e desvio médio quadrático (Q)</span>
+          m = (Σ|D<sub>i</sub>|)/n &nbsp;|&nbsp; Q = √( (ΣD<sub>i</sub>²)/n )<br><br>
+          Critério (lei de Gauss): &nbsp; <b>Q² / m² → π/2 = 1,57</b>
+        </div>
+        <b>Regra:</b> a série cujo <b>Q²/m² estiver mais próximo de π/2 (1,57)</b> é a mais confiável (melhor se ajusta à curva de Gauss).
+        <div class="box note" style="margin-top:10px"><h4>Aplicando ao "1,2 × 1,3"</h4>Vence o <b>mais próximo de 1,57</b>. Entre <b>1,2 e 1,3</b>, o <b>1,3</b> está mais próximo de 1,57 → a série de valor <b>1,3 merece maior confiança</b> (adere melhor à distribuição normal).</div></div>
+      <div class="step"><b>Exemplo resolvido do slide (Problema 1):</b><br>
+        1ª série: 1055, 1047, 1034, 1051, 1042, 1044, 1048 → média = <b>1045,9</b><br>
+        2ª série: 1053, 1063, 1051, 1029, 1052, 1031, 1052<br>
+        Q²/m² de cada: <b>1,57</b> (1ª) e <b>1,34</b> (2ª).<br>
+        <span class="ans">A 1ª série merece maior confiança (1,57 = exatamente π/2).</span></div>
+      <div class="step"><b>Problema 2 (m e Q da 1ª série):</b> desvio médio <b>m<sub>x</sub> = 5 m</b>; desvio médio quadrático <b>Q<sub>x</sub> ≈ 6,3 m</b> (Q²≈39; Q²/m²≈1,57).</div>
+      <div class="box apro"><h4>Aprofundamento</h4>O <b>desvio D = |E|</b> (valor absoluto do erro). O desvio médio (m) é o valor provável do desvio; o desvio médio quadrático (Q) é a raiz do valor médio do quadrado dos desvios. Indexa‑se em alcance (m<sub>x</sub>, Q<sub>x</sub>) ou afastamento (m<sub>z</sub>, Q<sub>z</sub>). Repetindo o processo para várias elevações, monta‑se a tabela de desvios em função do alcance.</div>
+      <div class="gallery">
+        <img src="prints/q4_prob_1.png" alt="Aula 4.1 — Desvios característicos e confiança da série (critério π/2=1,57)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_prob_2.png" alt="Aula 4.1 — Desvios característicos e confiança da série (critério π/2=1,57)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_prob_3.png" alt="Aula 4.1 — Desvios característicos e confiança da série (critério π/2=1,57)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q4_prob_4.png" alt="Aula 4.1 — Desvios característicos e confiança da série (critério π/2=1,57)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.1 — Desvios característicos e confiança da série (critério π/2=1,57)</div>
+      </div>
+    </div>
+  </details>
+
+  </div>
+</details>
+
+<!-- ============================ APROFUNDAMENTO EXTRA ============================ -->
+<details class="q" id="extra">
+  <summary>📖 APROFUNDAMENTO EXTRA — teoria complementar dos slides <span class="pts">bônus</span></summary>
+  <div class="qbody">
+  <p style="color:var(--muted)">Conteúdo adicional dos slides que reforça as respostas e pode aparecer como item de múltipla escolha ou lacuna.</p>
+
+  <details class="sub">
+    <summary>E1 · Balística Interna — propósitos e medição de pressões <span class="tag">Aula 2.1</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4>Dois propósitos: <b>artilharia</b> (velocidade na boca + pressões na arma) e <b>foguetes</b> (empuxo projetado + pressões nos motores). A curva de pressões permite dimensionar as seções do tubo. <b>Crusher</b>: cilindro de cobre, deformação proporcional à pressão máxima (mede só o pico; barato, pouco preciso). <b>Piezoelétrico</b>: cristais geram corrente proporcional à variação de pressão → curva P×Tempo precisa e contínua (pesquisa em B. Interna).</div>
+      <div class="gallery">
+        <img src="prints/ref_bint_1.png" alt="Aula 2.1 — Balística Interna: propósitos e medição de pressões (Crusher/Piezoelétrico)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_bint_2.png" alt="Aula 2.1 — Balística Interna: propósitos e medição de pressões (Crusher/Piezoelétrico)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_bint_3.png" alt="Aula 2.1 — Balística Interna: propósitos e medição de pressões (Crusher/Piezoelétrico)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_bint_4.png" alt="Aula 2.1 — Balística Interna: propósitos e medição de pressões (Crusher/Piezoelétrico)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 2.1 — Balística Interna: propósitos e medição de pressões (Crusher/Piezoelétrico)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E2 · Desgaste, Erosão, Vida Útil e Descobreamento <span class="tag">Aula 2.2</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4><b>Desgaste</b> = destruição do metal por: elevada temperatura dos gases; passagem em alta velocidade entre anel de forçamento e tubo (<b>erosão</b>); e atrito do projétil. <b>Erosão</b> = pequenas cavidades que se aprofundam com os tiros; alargam o tubo → o projétil engraza mais adiante → pressão máxima menor → menor VI. <b>Vida útil</b>: grandes canhões ≈ 300 tiros; médio calibre ≈ 1.500 tiros. <b>Descobreamento</b> (remoção do depósito de cobre): mecânico, elétrico ou <b>químico (adotado pela MB)</b> — liga Sn‑Pb anticobreante (fusão a 220 ºC; o Pb lubrifica), eficaz para calibres &lt; 155 mm na carga de projeção.</div>
+      <div class="gallery">
+        <img src="prints/ref_desg_1.png" alt="Aula 2.2 — Desgaste, erosão, vida útil e descobreamento do tubo-alma" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_desg_2.png" alt="Aula 2.2 — Desgaste, erosão, vida útil e descobreamento do tubo-alma" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_desg_3.png" alt="Aula 2.2 — Desgaste, erosão, vida útil e descobreamento do tubo-alma" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_desg_4.png" alt="Aula 2.2 — Desgaste, erosão, vida útil e descobreamento do tubo-alma" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 2.2 — Desgaste, erosão, vida útil e descobreamento do tubo-alma</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E3 · Balística no Vácuo — alcance, alcance máximo e envelope <span class="tag">Aula 3.2</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Fórmulas do vácuo</h4>
+        <div class="formula">
+          x = V₀²·sen(2φ)/g &nbsp;|&nbsp; <b>R<sub>máx</sub> = V₀²/g</b> (com φ=45º)<br>
+          t<sub>voo</sub> = 2·V₀·senφ/g &nbsp;|&nbsp; y<sub>máx</sub> = V₀²·sen²φ/(2g)
+        </div>
+        A trajetória no vácuo é uma <b>parábola simétrica</b>. Pode‑se bater um alvo com trajetória <b>baixa</b> (φ&lt;45º) e <b>alta</b> (90º−φ, comum em morteiros) — com <b>tempos de voo diferentes</b>. O <b>envelope de tiro</b> é a parábola que marca o limite máximo que a arma pode bater (φ de 0º a 90º).</div>
+      <div class="box apro"><h4>Questão de revisão do slide</h4>V₀=900 m/s, g=10 → R<sub>máx</sub> = 900²/10 = <b>81.000 m</b>. Para x=2000 m e V₀=300, g=10: sen2φ=0,222 → φ≈6,4º (baixa) ou 83,6º (alta).</div>
+      <div class="gallery">
+        <img src="prints/ref_vacuo_1.png" alt="Aula 3.2 — Vácuo: parábola, alcance, alcance máximo e envelope de tiro" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_vacuo_2.png" alt="Aula 3.2 — Vácuo: parábola, alcance, alcance máximo e envelope de tiro" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_vacuo_3.png" alt="Aula 3.2 — Vácuo: parábola, alcance, alcance máximo e envelope de tiro" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_vacuo_4.png" alt="Aula 3.2 — Vácuo: parábola, alcance, alcance máximo e envelope de tiro" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.2 — Vácuo: parábola, alcance, alcance máximo e envelope de tiro</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E4 · Resistência do Ar — cone de Mach, C<sub>D</sub> e base bleed <span class="tag">Aula 3.3</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4>A resistência do ar resulta de: <b>ondas de choque + correntes de sucção + atrito</b>. Perto de <b>Mach 1</b> (V<sub>som</sub>≈340 m/s) o C<sub>D</sub> aumenta muito (barreira do som); a envoltória das ondas de choque é o <b>cone de Mach</b> (sen = V<sub>s</sub>/V; quanto mais rápido, menor o ângulo). C<sub>D</sub> menor com: <b>ogiva mais longa/encurvada</b>, <b>culote em base cônica</b> (ângulo 7–9º), <b>traçador</b> (−2%). <b>Base bleed</b>: gerador de gases que reduz o arrasto de base em ~50% → +30% de alcance. Projéteis esféricos têm C<sub>D</sub> maior.</div>
+      <div class="gallery">
+        <img src="prints/ref_rar_1.png" alt="Aula 3.3 — Resistência do ar: cone de Mach, coeficiente de arrasto e base bleed" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_rar_2.png" alt="Aula 3.3 — Resistência do ar: cone de Mach, coeficiente de arrasto e base bleed" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_rar_3.png" alt="Aula 3.3 — Resistência do ar: cone de Mach, coeficiente de arrasto e base bleed" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_rar_4.png" alt="Aula 3.3 — Resistência do ar: cone de Mach, coeficiente de arrasto e base bleed" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.3 — Resistência do ar: cone de Mach, coeficiente de arrasto e base bleed</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E5 · Giroscópio e Efeito Magnus <span class="tag">Aula 3.6</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4><b>Giroscópio</b>: rotor suspenso por suporte cardan; baseia‑se na inércia. Propriedades de interesse: <b>rigidez no espaço, precessão e nutação</b>. Um corpo girando em alta velocidade mantém o eixo de rotação (efeito tanto maior quanto maior a velocidade e o peso). O raiamento dá rotação própria (milhares de RPM) → inércia giroscópica estabiliza o voo.<br><br>
+        <b>Efeito Magnus</b>: objeto em rotação num fluido cria um redemoinho que gera força perpendicular ao movimento (caso especial de <b>Bernoulli</b>). Produz pequeno <b>aumento</b> no alcance e contribui para a estabilidade quando o CP fica a ré do CG.</div>
+      <div class="gallery">
+        <img src="prints/ref_giro_1.png" alt="Aula 3.6 — Giroscópio e efeito giroscópico" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_giro_2.png" alt="Aula 3.6 — Giroscópio e efeito giroscópico" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_giro_3.png" alt="Aula 3.6 — Giroscópio e efeito giroscópico" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Giroscópio e efeito giroscópico</div>
+      </div>
+      <div class="gallery">
+        <img src="prints/ref_magnus_1.png" alt="Aula 3.6 — Efeito Magnus" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_magnus_2.png" alt="Aula 3.6 — Efeito Magnus" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.6 — Efeito Magnus</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E6 · Tábua de Tiro — condições tabulares e colunas <span class="tag">Aula 3.7</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4>A Tábua de Tiro visualiza as influências sofridas pelo projétil. <b>Condições tabulares</b>: VI prevista; forma/peso da tábua; atmosfera‑padrão; vento nulo; canhão estacionário; Terra imóvel e plana; canhão pré‑aquecido; munhões na horizontal.<br>
+        <b>Colunas do Problema Principal (2–8):</b> ângulo de elevação · ângulo de queda · duração do trajeto · velocidade restante · derivação · zona perigosa · ordenada máxima.<br>
+        <b>Colunas do Problema Secundário (10–18):</b> variações de alcance e afastamentos por VI, peso, densidade, vento, navio e alvo. <b>Coluna 19</b>: altura do ponto de impacto.</div>
+      <div class="box apro"><h4>Detalhes úteis</h4>Coeficiente balístico <b>C<sub>B</sub> = m/(C<sub>D</sub>·d²)</b>; a tábua é construída só para a granada <b>alto‑explosiva</b> (as demais têm formato/peso semelhantes). Milésimo do artilheiro = 1/6400 da circunferência (1 m em deflexão para 1000 em alcance). Zona perigosa calculada para h=5 m (ex.: h=15 m → S≈90 m a 5600 m).</div>
+      <div class="gallery">
+        <img src="prints/ref_tabua_1.png" alt="Aula 3.7 — Tábua de Tiro: condições tabulares e colunas" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_tabua_2.png" alt="Aula 3.7 — Tábua de Tiro: condições tabulares e colunas" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_tabua_3.png" alt="Aula 3.7 — Tábua de Tiro: condições tabulares e colunas" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 3.7 — Tábua de Tiro: condições tabulares e colunas</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E7 · Explosivos e Cargas <span class="tag">Aula 5.1</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo — explosivos</h4>Explosão = transformação de energia rápida e violenta, com calor, gases e altas pressões. Tipos: <b>física, nuclear, química</b>. Iniciação por: calor, percussão, detonação ou influência (simpatia). Parâmetros: <b>sensibilidade, estabilidade, velocidade de decomposição, brisância</b>. Classificação química/mecânica: <b>Baixo‑Explosivos (pólvoras)</b> → reação ~100 m/s = <b>deflagração</b> (carga de projeção); <b>Alto‑Explosivos</b> → ~7.000 m/s = <b>detonação</b> (carga de ruptura). Só alto‑explosivos têm <b>brisância</b>; dividem‑se em primários e secundários.</div>
+      <div class="box prof"><h4>Resumo — cargas</h4><b>Arrebentamento</b> (na câmara da granada), <b>projeção</b> (dá a VI). Demais: salva, ignição, escorva, limpeza, manejo. Carga de projeção <b>inteira</b> (VI de projeto) × <b>reduzida</b> (VI menor, trajetórias especiais — contraencosta). Munição <b>engastada</b> (projétil + estojo num cartucho; usada na MB) × <b>desengastada</b> (separados, com opérculo).</div>
+      <div class="gallery">
+        <img src="prints/ref_expl_1.png" alt="Aula 5.1 — Explosivos: classificação, pólvora (deflagração) e alto-explosivo (detonação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_expl_2.png" alt="Aula 5.1 — Explosivos: classificação, pólvora (deflagração) e alto-explosivo (detonação)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_expl_3.png" alt="Aula 5.1 — Explosivos: classificação, pólvora (deflagração) e alto-explosivo (detonação)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 5.1 — Explosivos: classificação, pólvora (deflagração) e alto-explosivo (detonação)</div>
+      </div>
+      <div class="gallery">
+        <img src="prints/ref_cargas_1.png" alt="Aula 5.1 — Classificação das cargas (arrebentamento, projeção, inteira/reduzida)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_cargas_2.png" alt="Aula 5.1 — Classificação das cargas (arrebentamento, projeção, inteira/reduzida)" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_cargas_3.png" alt="Aula 5.1 — Classificação das cargas (arrebentamento, projeção, inteira/reduzida)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 5.1 — Classificação das cargas (arrebentamento, projeção, inteira/reduzida)</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E8 · Problema do Tiro e Penetração de Couraça <span class="tag">Aulas 6.1 / 4.2</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Problema do Tiro</h4>Atingir alvo em movimento a partir de plataforma em movimento. Duas partes: <b>cinemático</b> (predição da posição futura do alvo, considerando o tempo de voo) e <b>balístico</b> (correções → ângulo de alça V<sub>s</sub> e deflexão da alça D<sub>s</sub>). Solução por <b>processo iterativo</b> (para quando |t − t'| &lt; 10⁻⁵ s). Correção balística total = <b>canhão + direção + arbitrária</b> (ex.: PAC/"erro do dia", canhão frio). <b>Paralaxe</b>: corrige a diferença de posição entre o sensor de DT e o canhão (mais significativa a curtas distâncias).</div>
+      <div class="box prof"><h4>Penetração (Balística Terminal)</h4>A penetração depende de <b>velocidade restante, ângulo de queda e forma da ogiva</b>. E<sub>c</sub>=½mv²; reduzir a seção reta (ogiva) aumenta a pressão sobre o alvo. Tipos: ricochete, rejeitado, penetração incompleta, sem explosão, e penetração + explosão. Ângulo &gt; 20º.</div>
+      <div class="gallery">
+        <img src="prints/ref_ptiro_1.png" alt="Aula 6.1 — Problema do Tiro: cinemático/balístico, iterativo e condições tabulares" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_ptiro_2.png" alt="Aula 6.1 — Problema do Tiro: cinemático/balístico, iterativo e condições tabulares" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_ptiro_3.png" alt="Aula 6.1 — Problema do Tiro: cinemático/balístico, iterativo e condições tabulares" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 6.1 — Problema do Tiro: cinemático/balístico, iterativo e condições tabulares</div>
+      </div>
+      <div class="gallery">
+        <img src="prints/ref_penet_1.png" alt="Aula 4.2 — Penetração de couraça, tipos de penetração e combinações" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_penet_2.png" alt="Aula 4.2 — Penetração de couraça, tipos de penetração e combinações" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_penet_3.png" alt="Aula 4.2 — Penetração de couraça, tipos de penetração e combinações" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 4.2 — Penetração de couraça, tipos de penetração e combinações</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sub">
+    <summary>E9 · Normas de Segurança — paióis e classificação da munição <span class="tag">Aula 5.2</span></summary>
+    <div class="subbody">
+      <div class="box prof"><h4>Resumo</h4>Base normativa: <b>DGMM‑8000</b>. Responsável a bordo: <b>Chefe do Depto de Armamento (CHEARM/EGA)</b>. Controla‑se temperatura/umidade nos paióis (serviço de <b>Cabo Temperatura</b>) e a <b>amostra de paiol</b> (vidro com ~0,5 kg de pólvora + tira de papel <b>metil‑violeta</b>: vira branca com vapores nitrosos da decomposição). Paióis de artilharia ficam <b>abaixo da linha d'água</b>.<br>
+        <b>Classificação da munição:</b> <b>P</b> (Pronto) · <b>BUP</b> (Bom para Uso Preferencial) · <b>US</b> (Uso Suspenso) · <b>IMP</b> (Imprestável) · <b>PM</b> (Para Manutenção) · <b>PPM</b> (Perigoso Para Manuseio). Munição caída de &gt; 1,5 m deve ser devolvida; nunca recuperar carga que deu "<b>NEGA</b>".</div>
+      <div class="gallery">
+        <img src="prints/ref_normas_1.png" alt="Aula 5.2 — Normas: limites de temp./umidade e classificação da munição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_normas_2.png" alt="Aula 5.2 — Normas: limites de temp./umidade e classificação da munição" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/ref_normas_3.png" alt="Aula 5.2 — Normas: limites de temp./umidade e classificação da munição" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📷 Aula 5.2 — Normas: limites de temp./umidade e classificação da munição</div>
+      </div>
+    </div>
+  </details>
+
+  </div>
+</details>
+
+<!-- ============================ SIMULADO ============================ -->
+<details class="q" id="simulado">
+  <summary class="simsum">📝 SIMULADO DA PROVA — questões reais (valendo nota) <span class="pts">10,0</span></summary>
+  <div class="qbody">
+    <div class="box note"><h4>Como fazer</h4>Responda <b>sem olhar</b> o gabarito; depois clique em <b>“✅ Ver gabarito”</b> de cada questão. As questões são as <b>reais de provas anteriores</b> (o professor copia e cola). Pontuação conforme a estrutura oficial: Q1 0,5 · Q2 3,5 · Q3 1,5 · Q4 4,5.</div>
+
+    <div class="qband">1ª QUESTÃO — Objetivas (0,5 ponto)</div>
+  <div class="simq">
+    <div class="qh"><span class="qn">1.1 · PMI</span><span class="qpts">objetiva</span></div>
+    <div class="enun">Quais são as <b>palavras‑chave</b> que definem o conceito de PMI (Ponto Médio de Impacto)?</div>
+    <div class="gallery">
+        <img src="prints/sopa_q1_pmi.png" alt="Questão original — PMI (prova anterior)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — PMI (prova anterior)</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Dispersão do tiro · Condições aparentemente idênticas · Evento aleatório. (PMI = valor médio das variáveis X e Z = centro absoluto de tiro.)</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">1.2 · Condições de alcance (umidade)</span><span class="qpts">objetiva</span></div>
+    <div class="enun">Em relação ao efeito da elevação da umidade do ar sobre o alcance de um tiro de artilharia, podemos afirmar corretamente que:<div class="opt">(A) O alcance <b>aumenta</b> porque a maior presença de vapor d’água no ar diminui sua densidade, pois o peso molecular da água é menor que o peso molecular médio do ar.</div></div>
+    <div class="gallery">
+        <img src="prints/sopa_q1_umidade.png" alt="Questão original — umidade × alcance" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — umidade × alcance</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Correta: (A)</b>. Umidade ↑ → densidade do ar ↓ → arrasto ↓ → <b>alcance aumenta</b> (água: 18,016 &lt; ar: 28,97 kg/mol).</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">1.3 · Rotação em torno do CG (assinale a INCORRETA)</span><span class="qpts">objetiva</span></div>
+    <div class="enun">Sobre o movimento de rotação do projétil em torno do seu eixo de figura (rotação própria), assinale a <b>INCORRETA</b>:
+  <div class="opt">(A) A atuação da força de resistência do ar no <b>CG (centro de gravidade)</b> do projétil em conjunto com o efeito giroscópico resulta no movimento de precessão que faz o projétil atingir o alvo com a ogiva.</div>
+  <div class="opt">(B) A precessão provoca dois efeitos: variação da obliquidade e oscilação do eixo em torno da tangente.</div>
+  <div class="opt">(C) Projétil cilindro‑ogival em alma lisa adquire movimentos aleatórios; o raiamento dá rotação que gera a inércia giroscópica que estabiliza o voo.</div>
+  <div class="opt">(D) Pela rigidez giroscópica, no vácuo o eixo permaneceria paralelo ao tubo‑alma durante toda a trajetória.</div>
+  <div class="opt">(E) As perturbações iniciais fazem o eixo descrever pequenos círculos (festões de nutação).</div></div>
+    <div class="gallery">
+        <img src="prints/sopa_q1_cg.png" alt="Questão original — CG (assinale a incorreta)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — CG (assinale a incorreta)</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>INCORRETA: (A)</b> — a força de resistência do ar atua no <b>CP (centro de pressão)</b>, e <b>não no CG</b>. As demais (B,C,D,E) estão corretas.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">1.4 · Aceleração de Coriolis (quais as corretas)</span><span class="qpts">objetiva</span></div>
+    <div class="enun">Sobre a Aceleração de Coriolis:
+  <div class="opt">I — Ocorre devido à rotação da Terra (pontos em latitudes diferentes têm velocidades tangenciais diferentes).</div>
+  <div class="opt">II — Ocorre apenas em tiros de médio e longo alcances.</div>
+  <div class="opt">III — O efeito independe do azimute do canhão (tubo‑alma).</div>
+  <div class="opt">IV — No Equador, atirando para o norte ou para o sul, o projétil cairá sobre um ponto com velocidade tangencial menor.</div>
+  <div class="opt">V — No Equador, atirando para o norte, o tiro cairá à esquerda do ponto visado.</div>
+  Estão corretas: (A) I, II e V · (B) I, II e IV · (C) I, III e V · (D) II, III e V · (E) III, IV e V</div>
+    <div class="gallery">
+        <img src="prints/sopa_q1_coriolis.png" alt="Questão original — Coriolis" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — Coriolis</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Correta: (B) I, II e IV.</b> · III é <b>falsa</b> (o efeito DEPENDE do azimute — é nulo no eixo L–O). · V é <b>falsa</b> (no Equador atirando para o norte = hemisfério norte → cai à <b>direita</b>, não à esquerda).</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">1.5 · Precisão × Consistência × Acurácia</span><span class="qpts">objetiva</span></div>
+    <div class="enun">Dada a figura de um alvo, identifique o conceito (precisão, consistência ou acurácia/eficácia).</div>
+    <div class="gallery">
+        <img src="prints/q1_precisao_2.png" alt="Slides de referência — precisão/consistência/acurácia" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/q1_precisao_4.png" alt="Slides de referência — precisão/consistência/acurácia" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Slides de referência — precisão/consistência/acurácia</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Precisão</b> = distância PMI↔alvo · <b>Consistência</b> = pouca dispersão entre os tiros (agrupados) · <b>Acurácia/Eficácia</b> = excelente consistência + PMI sobre o alvo. “Consistente mas não preciso” → problema de alinhamento.</div></details>
+  </div>    <div class="qband">2ª QUESTÃO — Perguntas Diretas (3,5 pontos)</div>
+  <div class="simq">
+    <div class="qh"><span class="qn">2.1 · Tipos de balística</span><span class="qpts">0,2</span></div>
+    <div class="enun">Dada a definição, identifique o tipo de balística (Interna, Externa, de Efeitos, dos Foguetes).</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_baldef.png" alt="Questão original — definições de balística" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — definições de balística</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Interna:</b> recursos para a VI + pressões internas (dimensionar a arma). <b>Externa:</b> fenômenos fora da arma / trajetória / base das Tábuas de Tiro. <b>De Efeitos (Terminal):</b> tábuas, probabilidades, dispersão e efeito da munição no alvo. <b>Foguetes:</b> projéteis‑foguetes (parâmetros diferentes).</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.2 · Cite DUAS simplificações do Problema Principal</span><span class="qpts">0,2</span></div>
+    <div class="enun">Cite duas simplificações adotadas para o cálculo da trajetória nas condições do Problema Principal.</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_ppsimplif.png" alt="Questão original — simplificações do P.P." loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — simplificações do P.P.</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Quaisquer duas: (1) projétil = partícula com massa no CG; (2) ar em repouso e densidade constante; (3) Terra plana e imóvel; (4) gravidade constante em grandeza e direção; (5) trajetória plana e assimétrica no plano de projeção.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.3 · Defina o Problema Secundário</span><span class="qpts">0,2</span></div>
+    <div class="enun">Defina o Problema Secundário.</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Engloba <b>todos os demais fatores</b> reais simplificados no P.P. — Atmosfera (vento e densidade), Terra (curvatura, rotação/Coriolis, gravidade) e Projétil (perturbações iniciais, rotação própria, nutação e precessão). Gera a <b>trajetória perturbada (curva reversa)</b>.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.4 · Por que o projétil faz precessão? + Nutação</span><span class="qpts">0,2</span></div>
+    <div class="enun">Por que o projétil realiza o movimento de precessão (oscila em torno da tangente e atinge o alvo de ogiva)? O que é a nutação?</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_precessao_q.png" alt="Questão original — precessão" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — precessão</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Precessão:</b> devido à <b>interação da resistência do ar com a inércia giroscópica</b> (adquirida pela rotação própria) — o eixo oscila em torno da tangente e o projétil atinge o alvo de ogiva. <b>Nutação:</b> pequenos círculos (festões) descritos pelo eixo, causados pelas perturbações iniciais; é passageira.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.5 · Coriolis por hemisfério</span><span class="qpts">0,2</span></div>
+    <div class="enun">Atirando no Hemisfério Norte / no Hemisfério Sul, para onde o tiro desvia?</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">HN → <b>direita</b> do ponto visado; HS → <b>esquerda</b>. No Equador, atirando para N/S, o projétil cai sobre ponto de menor velocidade tangencial.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.6 · Vento balístico e densidade balística</span><span class="qpts">0,2</span></div>
+    <div class="enun">Defina vento balístico e densidade balística.</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Vento balístico:</b> vento fictício e constante que substitui o vento real (varia com a altitude); intensidade = média ponderada por camadas (peso = tempo de permanência). <b>Densidade balística:</b> densidade fictícia e constante que substitui a densidade real variável com a altitude.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.7 · Posição do Centro de Pressão</span><span class="qpts">0,2</span></div>
+    <div class="enun">No projétil de artilharia, qual deve ser a posição do CP em relação ao CG para que o projétil seja dinamicamente estável?</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_cp.png" alt="Questão original — CP × CG" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — CP × CG</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">O <b>CP deve estar à vante (à frente) do CG</b>.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.8 · Por que as perturbações iniciais são inconvenientes?</span><span class="qpts">0,2</span></div>
+    <div class="enun">Por que os efeitos das perturbações iniciais são inconvenientes para a precisão do tiro? (cite também as causas)</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_perturb.png" alt="Questão original — perturbações iniciais" loading="lazy" onclick="window.open(this.src)">
+        <img src="prints/sopa_q2_inconv.png" alt="Questão original — perturbações iniciais" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — perturbações iniciais</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Porque têm <b>caráter extremamente variável</b>, não havendo <b>correções padronizadas</b> para compensá‑las. Causas: anel de centragem, anel de forçamento, reinflamação dos gases, recuo, chicotada e vento transversal.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.9 · Cite DUAS medidas para reduzir as perturbações</span><span class="qpts">0,2</span></div>
+    <div class="enun">Cite duas medidas adotadas para reduzir as causas das perturbações iniciais.</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_reduzir.png" alt="Questão original — reduzir perturbações" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — reduzir perturbações</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Adoção de <b>pólvoras mais vivas</b> (pressão na boca menor); e emprego de <b>freio de boca</b> (recuo menor, 25–50%).</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.10 · Linhas, ângulos e pontos da trajetória (associação)</span><span class="qpts">0,5</span></div>
+    <div class="enun">Identifique/associe os pontos, linhas e ângulos da trajetória (Origem, Vértice, Ponto de Queda; LdS, LdT, LdP; ângulos de sítio, elevação, projeção, salto, queda).</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_assoc.png" alt="Questão original — associação de linhas/ângulos" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — associação de linhas/ângulos</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>LdS</b> liga origem→alvo · <b>LdT</b> = prolongamento do eixo do tubo · <b>LdP</b> = suporte do vetor V₀. <b>Sítio (ε)</b>: horizontal↔LdS · <b>Elevação (Eg)</b>: horizontal↔LdT · <b>Projeção (φ)</b>: horizontal↔LdP · <b>Salto (j)</b>: LdT↔LdP · <b>Queda (ω)</b>: inclinação no ponto de queda. <i>(Numa associação, deixe uma lacuna para o item incorreto, como pede o enunciado.)</i></div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.11 · Definição de pressão de forçamento</span><span class="qpts">0,3</span></div>
+    <div class="enun">Qual é a definição de pressão de forçamento?</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_forcamento.png" alt="Questão original — pressão de forçamento" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — pressão de forçamento</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">É o valor de pressão no interior do tubo‑alma que, ao ser atingido, <b>rompe o anel de forçamento</b> contra o raiamento e marca o <b>início do movimento</b> do projétil.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.12 · Cite DOIS fatores que influenciam a VI</span><span class="qpts">0,2</span></div>
+    <div class="enun">Cite dois fatores que influenciam o valor da Velocidade Inicial (VI).</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_vi.png" alt="Questão original — fatores da VI" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — fatores da VI</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Quaisquer dois: temperatura da pólvora · temperatura do tubo‑alma · peso do projétil · comprimento do tubo‑alma · desgaste do tubo‑alma.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.13 · Granadas especiais</span><span class="qpts">0,2</span></div>
+    <div class="enun">Cite tipos de granadas especiais.</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_granadas.png" alt="Questão original — granadas" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — granadas</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Incendiárias, fumígenas, químicas, biológicas, chaffs e radioativas. (Comuns/alto‑explosivas: perfurantes, semiperfurantes — AP/SAP — antiaéreas, de bombardeio e pré‑fragmentadas.)</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.14 · Espoletas</span><span class="qpts">0,2</span></div>
+    <div class="enun">Cite tipos de espoletas.</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_espoletas.png" alt="Questão original — espoletas" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — espoletas</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Posição: de base e de ogiva. Acionamento: <b>Percussão/Impacto (PD)</b>, <b>Mecânica de Tempo (MT)</b>, <b>Proximidade (VT)</b> e <b>Retardo</b>.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">2.15 · Classificação do dano</span><span class="qpts">0,2</span></div>
+    <div class="enun">Classifique o efeito do tiro conforme a % de avaria do alvo.</div>
+    <div class="gallery">
+        <img src="prints/sopa_q2_dano.png" alt="Questão original — % de avaria" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — % de avaria</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">0–20% → <b>Inquietação</b> (a prova aceita “Intimidação”); 20–50% → <b>Neutralização</b>; acima de 50% → <b>Destruição</b>.</div></details>
+  </div>    <div class="qband">3ª QUESTÃO — Completar / Lacunas (1,5 ponto) — DOIS formatos possíveis</div>
+  <div class="simq">
+    <div class="qh"><span class="qn">3‑A · Palavras cruzadas (ATIVIDADE)</span><span class="qpts">versão 1</span></div>
+    <div class="enun">Preencha as palavras cruzadas com base nas definições (horizontais e verticais).</div>
+    <div class="gallery">
+        <img src="prints/sopa_q3_cross.png" alt="Questão original — palavras cruzadas (ATIVIDADE)" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — palavras cruzadas (ATIVIDADE)</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin"><b>Horizontais:</b> 1‑INCOMPLETA · 2‑ACURÁCIA · 3‑PROXIMIDADE · 4‑PERCUSSÃO · 5‑REJEITADO · 6‑DESTRUIÇÃO · 7‑SAP.<br>
+  <b>Verticais:</b> 1‑RICOCHETE (não há penetração) · 2‑(alvo protegido) · 3‑IMPACTO/RESTANTE (velocidade final ao atingir o alvo). <i>Confira o nº de letras pela figura.</i></div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">3‑B · Preencha a lacuna (Evolução / Sistemas de Armas)</span><span class="qpts">versão 2</span></div>
+    <div class="enun">Preencha a lacuna com a palavra que completa a frase (evolução dos sistemas de armas e detecção).</div>
+    <div class="gallery">
+        <img src="prints/sopa_q3_fill.png" alt="Questão original — preencha a lacuna" loading="lazy" onclick="window.open(this.src)">
+        <div class="slidecap">📋 Questão original — preencha a lacuna</div>
+      </div>
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">1‑<b>estopilha</b> (dispensou pavio e tocha) · 2‑<b>culatra</b> (móvel) · 3‑<b>diretora</b> (salvas simultâneas) · 4‑<b>recuperação</b> (1º mecanismo) · 5‑<b>previsora</b> (Sala de Plotagem → Previsora) · 6‑<b>detecção</b> · 7‑<b>sensor</b> · 8‑<b>passivos</b> (sonares passivos → towed array) · 9‑<b>MAGE</b> · 10‑<b>MAE</b>.
+  <div class="box note" style="margin-top:8px"><h4>Correções ao roteiro do Babuy (conforme os slides)</h4>#1 = <b>estopilha</b> (não “espoleta”); #5 = <b>previsora</b>; #8 = <b>passivos</b> (o slide da Aula 6.4 diz “sonares passivos”).</div></div></details>
+  </div>    <div class="qband">4ª QUESTÃO — Problemas (4,5 pontos) — resolução completa em <a href="#q4" style="color:#5fcf9a">Questão 4</a></div>
+  <div class="simq">
+    <div class="qh"><span class="qn">4.1 · Problema Principal (k₁ com 10 casas)</span><span class="qpts">≈0,9</span></div>
+    <div class="enun">Canhão 114,3 mm, φ=5º, m=28 kg, C<sub>D</sub>=0,21, V₀=900 m/s (g=9,81; ρ=1,203). Para x=2000/4000/6000 m: (A) velocidade e tempo; (B) ordenada e inclinação.</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">k₁ = <b>0,0000462892 m⁻¹</b>. Em x=2000 m: Vx=817,3 · t=2,34 s · Vy=49,6 · V=818,8 · Y=149,0 m · Θ=3,47º. (4000/6000 na tabela da Q4.1.)</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">4.2 · Problema Secundário — vento transversal (derivação)</span><span class="qpts">≈0,9</span></div>
+    <div class="enun">Calcule a derivação Z provocada pelo vento transversal: Z = W<sub>z</sub>·(t − X/V<sub>x0</sub>).</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Ex. (V₀=2800 pés/s; Wz=10 MPH=14,67 pés/s): em 100 jd → Z≈0,9 pol; cresce até ≈38,7 pol em 600 jd. (tabela na Q4.2)</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">4.3 · Vento longitudinal</span><span class="qpts">≈0,9</span></div>
+    <div class="enun">Mesmo canhão, vento de 40 nós favorável: V<sub>x</sub>[w] = V<sub>x</sub> + 2·W<sub>x</sub>·(1 − V<sub>x</sub>/V<sub>x0</sub>).</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Wx=20,6 m/s. Em x=2000: Vx[w]=820,9 m/s; [t]=2,33 s; Y[w]=148,5 m; Θ=3,46º. Favorável ↑Vx e ↓tempo; Vy não muda.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">4.4 · Vento balístico (camadas)</span><span class="qpts">≈0,9</span></div>
+    <div class="enun">Média ponderada: Wb = Σ(Peso×Intensidade); decomponha (Wbz) e aplique Z = Wbz·(t − X/V<sub>x0</sub>).</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Ex. do slide: Wb=6,67 nós (rumo 180º); Wbz=6,67·sen30º=3,38 nós=1,72 m/s; Z=(42 − 15600/(793·cos5º))·1,72 ≈ <b>38,27 m para a direita</b>.</div></details>
+  </div>  <div class="simq">
+    <div class="qh"><span class="qn">4.5 · Probabilidade do tiro (π/2)</span><span class="qpts">≈0,9</span></div>
+    <div class="enun">Compare duas séries/valores e justifique qual é o melhor pela proximidade de π/2.</div>
+    
+    <details class="gab"><summary>Ver gabarito</summary><div class="gabin">Critério: <b>Q²/m² → π/2 = 1,57</b>. O valor mais próximo de 1,57 merece maior confiança. (Ex.: 1,57 vence 1,34; entre 1,2 e 1,3, vence 1,3.)</div></details>
+  </div>
+    <details class="gab" style="margin-top:18px;border-color:var(--gold);background:rgba(224,168,46,.08)"><summary style="color:var(--gold)">📋 GABARITO RÁPIDO (Q1 objetivas)</summary><div class="gabin">
+      <b>1.1</b> PMI = dispersão/condições aparentemente idênticas/evento aleatório · <b>1.2</b> (A) umidade aumenta o alcance · <b>1.3</b> INCORRETA = (A) (resistência atua no CP, não no CG) · <b>1.4</b> (B) I, II e IV · <b>1.5</b> Acurácia = consistência + PMI no alvo.
+    </div></details>
+  </div>
+</details>
+
+<footer>
+  <p>📚 <b>Guia_Estudo_FBS.html</b> — gerado a partir de 16 aulas (Aulas 1.1 a 6.5), com <b>130 slides do professor embutidos</b> e auditados (sempre o quadro completo de cada animação). Conteúdo técnico extraído estritamente dos slides / apostila EN‑115.</p>
+  <p>Cálculos de Q4 conferidos numericamente — reproduzem as respostas dos slides. Bons estudos e bom tiro! 🎯</p>
+</footer>
+
+</div>
+<a href="#top" class="top" title="Voltar ao topo">↑</a>
+</body>
+</html>
